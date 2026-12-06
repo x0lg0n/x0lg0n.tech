@@ -89,9 +89,20 @@ export default async function BlogPostPage({
       <PageHeader
         crumbs={[{ label: "blog", href: "/blog" }, { label: post.title }]}
         title={post.title}
-        description={post.summary}
         titleViewTransitionId={post.slug}
       />
+      {post.image && (
+        <BlurFade delay={0.06}>
+          <div className="overflow-hidden rounded-xl border border-border">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.image}
+              alt={post.title}
+              className="w-full object-cover"
+            />
+          </div>
+        </BlurFade>
+      )}
       <BlurFade delay={0.04}>
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">

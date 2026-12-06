@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 const BASE_THEMES = ["light", "dark"] as const;
 const CTP_THEMES = ["latte", "frappe", "macchiato", "mocha"] as const;
 
-const NAV_LINKS = [
+export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
   { label: "Projects", href: "/projects" },
@@ -26,8 +26,15 @@ const NAV_LINKS = [
 ];
 
 export default function PaletteSidebar() {
-  const [open, setOpen] = React.useState(false);
-  const { theme, setTheme, accent, setAccent, isDark } = usePalette();
+  const {
+    menuOpen: open,
+    setMenuOpen: setOpen,
+    theme,
+    setTheme,
+    accent,
+    setAccent,
+    isDark,
+  } = usePalette();
   const pathname = usePathname();
 
   const accentName = ACCENTS.find((a) => a.color === accent)?.name ?? null;
@@ -198,7 +205,13 @@ export default function PaletteSidebar() {
         </div>
 
         <div className="flex-shrink-0 border-t border-dashed border-border px-4 py-3 font-mono text-[11px] text-muted-foreground">
-          press <span className="text-link">K</span> to toggle this menu
+          <span className="hidden md:inline">
+            press <span className="text-link">K</span> to toggle this menu
+          </span>
+          <span className="md:hidden">
+            open from the <span className="text-link">Menu</span> button in the
+            dock
+          </span>
         </div>
       </aside>
     </>

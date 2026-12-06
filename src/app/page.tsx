@@ -1,4 +1,5 @@
 import AboutSection from "@/components/section/about-section";
+import BlogSection from "@/components/section/blog-section";
 import ContactSection from "@/components/section/contact-section";
 import ContributionsSection from "@/components/section/contributions-section";
 import EducationSection from "@/components/section/education-section";
@@ -20,6 +21,7 @@ export default function Page() {
       <SkillsSection />
       <ProjectsSection limit={4} />
       <ContributionsSection />
+      <BlogSection />
       <SocialSection />
       <ContactSection />
     </main>

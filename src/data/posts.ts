@@ -6,6 +6,7 @@ export interface BlogPost {
   content: string;
   tags: string[];
   author?: string;
+  image?: string;
 }
 
 const AUTHOR = "Siddhartha Kunwar";
@@ -48,6 +49,7 @@ If you found anything useful, feel free to reach out — and thanks for reading.
   {
     title: "Blockchain Development for Beginners: A Hands-On Intro",
     slug: "blockchain-development-for-beginners",
+    image: "/images/posts/Blockchain-Development-for-beginners.jpg",
     publishedAt: "2026-08-09",
     author: AUTHOR,
     summary:

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import type { ContributionItem } from "@/app/api/contributions/route";
+import { CommitsCard } from "@/components/commits-card";
 import { type Theme, usePalette } from "@/components/palette-provider";
 import { ACCENTS } from "@/components/palette-provider";
 import { DATA } from "@/data/resume";
@@ -311,6 +312,8 @@ export default function ContributionsSection() {
           })
         )}
       </div>
+
+      <CommitsCard />
       </div>
       </BlurFade>
     </section>

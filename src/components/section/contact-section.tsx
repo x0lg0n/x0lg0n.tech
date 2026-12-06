@@ -93,7 +93,7 @@ export default function ContactSection() {
   return (
     <section id="contact">
       <div className="flex min-h-0 flex-col gap-y-6">
-        <BlurFade delay={BLUR_FADE_DELAY * 21}>
+        <BlurFade delay={BLUR_FADE_DELAY * 23}>
           <div className="flex flex-col gap-y-4 items-center justify-center">
       <div className="flex items-center w-full">
         <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />

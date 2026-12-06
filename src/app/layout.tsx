@@ -10,6 +10,7 @@ import SmoothScroll from "@/components/smooth-scroll";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
+import { OpenPanelComponent } from "@openpanel/nextjs";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -113,6 +114,12 @@ export default function RootLayout({
           bricolage.variable
         )}
       >
+        <OpenPanelComponent
+          clientId="97a8fab4-e393-4bba-894d-750286c8d851"
+          trackScreenViews={true}
+          trackOutgoingLinks={true}
+          trackAttributes={true}
+        />
         <PaletteProvider>
           <TooltipProvider delay={0}>
             <ScrollProgress />

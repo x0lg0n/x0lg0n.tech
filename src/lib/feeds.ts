@@ -10,6 +10,7 @@ export interface ExternalPost {
   tags: string[];
   platform: string;
   platformId: string;
+  image?: string;
 }
 
 function decodeEntities(value: string): string {
@@ -49,6 +50,20 @@ function field(item: string, name: string): string {
     new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`)
   );
   return match?.[1]?.trim() ?? "";
+}
+
+function extractImage(item: string): string {
+  const tagMatch = item.match(
+    /<(?:enclosure|media:content|media:thumbnail)[^>]*\surl=["']([^"']+)["']/i
+  );
+  if (tagMatch?.[1]) return tagMatch[1];
+
+  const imgMatch = item.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if (imgMatch?.[1]) return imgMatch[1];
+
+  const encoded = field(item, "content:encoded") || field(item, "content");
+  const encodedImg = encoded.match(/<img[^>]+src=["']([^"']+)["']/i);
+  return encodedImg?.[1] ?? "";
 }
 
 function feedUrl(source: FeedSource): string {
@@ -97,6 +112,7 @@ export function parseRss(
       const tags = [...item.matchAll(/<category[^>]*>([\s\S]*?)<\/category>/g)]
         .map((match) => stripHtml(match[1]))
         .filter(Boolean);
+      const image = extractImage(item);
 
       return {
         title,
@@ -106,6 +122,7 @@ export function parseRss(
         summary: stripMarkdown(truncate(stripHtml(content || description), 200)),
         content,
         tags,
+        ...(image ? { image } : {}),
       };
     })
     .filter((post) => post.title && post.url);

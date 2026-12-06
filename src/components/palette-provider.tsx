@@ -58,6 +58,8 @@ interface ThemeContextValue {
   toggleLightDark: () => void;
   accent: string | null;
   setAccent: (color: string | null) => void;
+  menuOpen: boolean;
+  setMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
@@ -69,6 +71,7 @@ export function PaletteProvider({
 }) {
   const [theme, setThemeState] = React.useState<Theme | null>(null);
   const [accent, setAccentState] = React.useState<string | null>(null);
+  const [menuOpen, setMenuOpenState] = React.useState(false);
 
   React.useEffect(() => {
     Promise.resolve().then(() => {
@@ -152,8 +155,10 @@ export function PaletteProvider({
         }
         setAccentState(color);
       },
+      menuOpen,
+      setMenuOpen: setMenuOpenState,
     };
-  }, [theme, accent]);
+  }, [theme, accent, menuOpen]);
 
   return (
     <ThemeContext.Provider value={value}>
