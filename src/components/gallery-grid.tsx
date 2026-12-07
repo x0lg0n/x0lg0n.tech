@@ -169,6 +169,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 </span>
               </>
             ) : (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={item.src}
                 alt={item.alt}
@@ -217,6 +218,7 @@ export default function GalleryGrid({ items }: { items: GalleryItem[] }) {
               className="max-h-[75vh] max-w-full rounded-lg object-contain"
             />
           ) : (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={lightboxItem.src}
               alt={lightboxItem.alt}

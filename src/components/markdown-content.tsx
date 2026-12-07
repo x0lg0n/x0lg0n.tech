@@ -16,6 +16,7 @@ export default function MarkdownContent({
       rehypePlugins={rehypePlugins}
       components={{
         pre: ({ children }) => <>{children}</>,
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars -- react-markdown passes `node`; intentionally kept out of ...props
         code: ({ node, className: codeClassName, children, ...props }) => {
           const match = /language-(\w+)/.exec(codeClassName ?? "");
           const isBlock = match || String(children).includes("\n");

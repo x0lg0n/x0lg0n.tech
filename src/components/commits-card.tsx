@@ -135,9 +135,14 @@ async function fetchActivity(): Promise<Activity | null> {
     .sort((a, b) => b.date.localeCompare(a.date));
   if (!sorted.length) return null;
 
-  const commits: CommitRow[] = sorted.map(
-    ({ fullRepo: _fullRepo, date: _date, ...rest }) => rest,
-  );
+  const commits: CommitRow[] = sorted.map((row) => ({
+    repo: row.repo,
+    sha: row.sha,
+    url: row.url,
+    message: row.message,
+    additions: row.additions,
+    deletions: row.deletions,
+  }));
   const newestRepo = sorted[0].fullRepo;
 
   let languages: LanguageSlice[] | null = null;
@@ -268,7 +273,7 @@ export function CommitsCard() {
 
       {activity?.commits.length ? (
         <ul className="space-y-1.5 text-sm">
-          {activity.commits.map((commit, index) => (
+          {activity.commits.map((commit) => (
             <li key={commit.url}>
               <a
                 href={commit.url}

@@ -1,9 +1,9 @@
 "use client";
 
-import { Download, FileText, Trophy } from "lucide-react";
+import { Download, Trophy } from "lucide-react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import { Tag } from "@/components/tag";
 import { DATA } from "@/data/resume";
@@ -13,27 +13,55 @@ import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "resume-variant";
 
-export function ResumeVariantSwitcher() {
-  const [active, setActive] = useState<ResumeVariant>(RESUME_VARIANTS[0]);
+const DEFAULT_VARIANT = RESUME_VARIANTS[0];
+const listeners = new Set<() => void>();
+let cachedVariant: ResumeVariant | null = null;
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      const match = RESUME_VARIANTS.find((r) => r.id === stored);
-      if (match) setActive(match);
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  const select = (variant: ResumeVariant) => {
-    setActive(variant);
-    try {
-      localStorage.setItem(STORAGE_KEY, variant.id);
-    } catch {
-      // ignore
-    }
+function subscribe(onStoreChange: () => void): () => void {
+  listeners.add(onStoreChange);
+  return () => {
+    listeners.delete(onStoreChange);
   };
+}
+
+function readVariant(): ResumeVariant {
+  if (cachedVariant) return cachedVariant;
+  let loaded: ResumeVariant = DEFAULT_VARIANT;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const match = RESUME_VARIANTS.find((r) => r.id === stored);
+    if (match) loaded = match;
+  } catch {
+    // ignore — fall back to the default variant
+  }
+  cachedVariant = loaded;
+  return cachedVariant;
+}
+
+function getServerSnapshot(): ResumeVariant {
+  return DEFAULT_VARIANT;
+}
+
+function notifyListeners(): void {
+  listeners.forEach((listener) => listener());
+}
+
+function selectVariant(variant: ResumeVariant): void {
+  cachedVariant = variant;
+  try {
+    localStorage.setItem(STORAGE_KEY, variant.id);
+  } catch {
+    // ignore — the selection stays in memory
+  }
+  notifyListeners();
+}
+
+export function ResumeVariantSwitcher() {
+  const active = useSyncExternalStore(
+    subscribe,
+    readVariant,
+    getServerSnapshot
+  );
 
   return (
     <div className="flex flex-col gap-8">
@@ -47,7 +75,7 @@ export function ResumeVariantSwitcher() {
             key={variant.id}
             role="tab"
             aria-selected={active.id === variant.id}
-            onClick={() => select(variant)}
+            onClick={() => selectVariant(variant)}
             className={cn(
               "inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-2 text-sm font-medium transition-colors",
               active.id === variant.id
@@ -71,7 +99,6 @@ export function ResumeVariantSwitcher() {
 
       <div className="flex flex-col items-center gap-4">
         <div className="w-full overflow-hidden rounded-xl border border-border">
-          {/* eslint-disable-next-line jsx-a11y/iframe-has-title */}
           <iframe
             src={active.pdf}
             title={`${active.label} resume`}

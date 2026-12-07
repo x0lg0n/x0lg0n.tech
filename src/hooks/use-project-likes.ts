@@ -1,31 +1,54 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "portfolio-project-likes";
 
-export function useProjectLikes() {
-  const [likes, setLikes] = useState<Record<string, number>>({});
+const EMPTY_LIKES: Record<string, number> = {};
+const listeners = new Set<() => void>();
+let cachedLikes: Record<string, number> | null = null;
 
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setLikes(JSON.parse(raw));
-    } catch {
-      // ignore corrupted storage
-    }
-  }, []);
+function subscribe(onStoreChange: () => void): () => void {
+  listeners.add(onStoreChange);
+  return () => {
+    listeners.delete(onStoreChange);
+  };
+}
+
+function readLikes(): Record<string, number> {
+  if (cachedLikes) return cachedLikes;
+  let loaded: Record<string, number> = {};
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) loaded = JSON.parse(raw);
+  } catch {
+    // ignore corrupted storage
+  }
+  cachedLikes = loaded;
+  return cachedLikes;
+}
+
+function getServerSnapshot(): Record<string, number> {
+  return EMPTY_LIKES;
+}
+
+function notifyListeners(): void {
+  listeners.forEach((listener) => listener());
+}
+
+export function useProjectLikes() {
+  const likes = useSyncExternalStore(subscribe, readLikes, getServerSnapshot);
 
   const toggleLike = useCallback((slug: string) => {
-    setLikes((prev) => {
-      const next = { ...prev, [slug]: prev[slug] ? 0 : 1 };
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // storage unavailable — keep in-memory
-      }
-      return next;
-    });
+    const current = readLikes();
+    const next = { ...current, [slug]: current[slug] ? 0 : 1 };
+    cachedLikes = next;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // storage unavailable — keep in-memory
+    }
+    notifyListeners();
   }, []);
 
   const likeCount = useCallback(
