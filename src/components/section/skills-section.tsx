@@ -1,24 +1,40 @@
 "use client";
 
-import Marquee from "@/components/magicui/marquee";
+import { addCollection, Icon } from "@iconify/react";
+
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { DATA, type IconComponent } from "@/data/resume";
+import { LogosSwap } from "@/components/logos-swap";
+import { DATA } from "@/data/resume";
+import skillIcons from "@/data/skill-icons.json";
 
 const BLUR_FADE_DELAY = 0.04;
 
-function SkillItem({ name, icon }: { name: string; icon?: IconComponent }) {
-  return (
-    <div className="flex items-center gap-3" title={name}>
-      {icon ? icon({ className: "size-6" }) : null}
-      <span className="whitespace-nowrap text-lg font-semibold opacity-80">
-        {name}
-      </span>
-    </div>
-  );
-}
+// Bundled subset of Iconify's devicon set (colored, square) so icons render
+// with no runtime fetch. Regenerate with:
+// curl "https://api.iconify.design/devicon.json?icons=<comma-names>" > src/data/skill-icons.json
+addCollection(skillIcons);
 
-const firstRow = DATA.skills.filter((_, i) => i % 2 === 0);
-const secondRow = DATA.skills.filter((_, i) => i % 2 === 1);
+/** Iconify icon name per skill, keyed by DATA.skills name. */
+const SKILL_ICONS: Record<string, string> = {
+  React: "devicon:react",
+  "Next.js": "devicon:nextjs",
+  TypeScript: "devicon:typescript",
+  "Node.js": "devicon:nodejs",
+  Python: "devicon:python",
+  Go: "devicon:go",
+  Postgres: "devicon:postgresql",
+  Docker: "devicon:docker",
+  Kubernetes: "devicon:kubernetes",
+  Java: "devicon:java",
+  "Tailwind CSS": "devicon:tailwindcss",
+  Prisma: "devicon:prisma",
+  Git: "devicon:git",
+};
+
+const skills = DATA.skills.flatMap((skill) => {
+  const icon = SKILL_ICONS[skill.name];
+  return icon ? [{ name: skill.name, icon }] : [];
+});
 
 export default function SkillsSection() {
   return (
@@ -28,32 +44,47 @@ export default function SkillsSection() {
           <h2 className="font-heading text-xl font-bold">Skills</h2>
         </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <div className="flex flex-col gap-6">
-      <Marquee
-        repeat={3}
-        duration="36s"
-        durationHover="120s"
-        pauseOnHover
-        gap="2rem"
-        className="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-      >
-        {firstRow.map((skill) => (
-          <SkillItem key={skill.name} name={skill.name} icon={skill.icon} />
-        ))}
-      </Marquee>
-      <Marquee
-        reverse
-        repeat={3}
-        duration="44s"
-        durationHover="140s"
-        pauseOnHover
-        gap="2rem"
-        className="[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
-      >
-        {secondRow.map((skill) => (
-          <SkillItem key={skill.name} name={skill.name} icon={skill.icon} />
-        ))}
-      </Marquee>
+          <div className="relative overflow-hidden rounded-xl border border-border">
+            <div className="border-b border-border px-4 py-3 text-center text-sm font-medium text-muted-foreground">
+              Languages, frameworks &amp; tools I build with
+            </div>
+
+            <div className="relative">
+              {/* Hairline separators mirror the swap grid: 2×2 → 1×4. */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 grid grid-cols-2 grid-rows-2 md:grid-cols-4 md:grid-rows-1"
+              >
+                <div className="border-r border-b border-border md:border-b-0" />
+                <div className="border-b border-border md:border-r md:border-b-0" />
+                <div className="border-r border-border" />
+              </div>
+
+              {/* The swap only holds four skills in the DOM; list them all. */}
+              <ul className="sr-only">
+                {skills.map((skill) => (
+                  <li key={skill.name}>{skill.name}</li>
+                ))}
+              </ul>
+
+              <LogosSwap className="gap-y-6 py-4 [--column-count:2] md:[--column-count:4]">
+                {skills.map((skill) => (
+                  <span
+                    key={skill.name}
+                    className="flex items-center justify-center gap-2.5 px-2"
+                  >
+                    <Icon
+                      icon={skill.icon}
+                      aria-hidden
+                      className="size-8 shrink-0"
+                    />
+                    <span className="text-sm font-medium text-foreground">
+                      {skill.name}
+                    </span>
+                  </span>
+                ))}
+              </LogosSwap>
+            </div>
           </div>
         </BlurFade>
       </div>
