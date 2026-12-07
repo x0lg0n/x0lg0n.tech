@@ -3,6 +3,7 @@
 import { ClientTweetCard } from "@/components/ui/client-tweet-card";
 import { TweetSkeleton } from "@/components/ui/tweet-card";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { SocialLinks01 } from "@/components/social-links-01";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 
@@ -38,7 +39,7 @@ export default function SocialSection() {
         <BlurFade delay={BLUR_FADE_DELAY * 22}>
           <div className="flex flex-col gap-4">
       {tweets.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border p-10 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-border p-10 text-center">
           <p className="text-muted-foreground text-sm">
             No tweets added yet — add your best tweet IDs in
             <code className="text-foreground mx-1 font-mono">
@@ -56,7 +57,7 @@ export default function SocialSection() {
               apiUrl={`/api/tweet/${tweet.id}`}
               fallback={<TweetSkeleton className="min-w-0" />}
               className={cn(
-                "max-w-none border-dashed",
+                "max-w-none",
                 index % 3 === 0 && "md:col-span-2",
               )}
             />
@@ -65,6 +66,7 @@ export default function SocialSection() {
       )}
           </div>
         </BlurFade>
+        <SocialLinks01 />
       </div>
     </section>
   );

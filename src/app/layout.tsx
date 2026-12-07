@@ -124,7 +124,7 @@ export default function RootLayout({
         <PaletteProvider>
           <TooltipProvider delay={0}>
             <ScrollProgress />
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[180px] overflow-hidden z-0">
+            <div className="absolute inset-0 top-0 left-0 right-0 h-45 overflow-hidden z-0">
               <FlickeringGrid
                 className="h-full w-full"
                 squareSize={2}

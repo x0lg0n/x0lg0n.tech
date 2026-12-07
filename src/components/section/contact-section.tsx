@@ -113,12 +113,12 @@ export default function ContactSection() {
           opportunities to be part of your visions. Feel free to reach out!
         </p>
       </div>
-      <div className="border border-dashed border-border rounded-xl overflow-hidden">
-        <div className="grid grid-cols-1 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-dashed divide-border">
+      <div className="border border-border rounded-xl overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-border">
           {/* Contact Form */}
           <div className="lg:col-span-3">
             <div>
-              <div className="p-4 border-b border-dashed border-border">
+              <div className="p-4 border-b border-border">
                 <h3 className="text-xl font-medium mb-1">Send a message</h3>
                 <p className="text-sm text-muted-foreground">
                   Drop a message below to discuss projects or just say hi.
@@ -126,7 +126,7 @@ export default function ContactSection() {
               </div>
 
               <form onSubmit={handleSubmit}>
-                <div className="border-b border-dashed border-border divide-y divide-dashed divide-border">
+                <div className="border-b border-border divide-y divide-border">
                   {FIELDS.map((field) => {
                     const Icon = field.icon;
                     const commonClasses =
@@ -202,17 +202,17 @@ export default function ContactSection() {
           </div>
 
           {/* Right Sidebar */}
-          <div className="lg:col-span-2 divide-y divide-dashed divide-border">
+          <div className="lg:col-span-2 divide-y divide-border">
             {/* Meeting Scheduler */}
             <div className="flex flex-col items-start w-full">
-              <div className="p-4 border-b border-dashed border-border w-full">
+              <div className="p-4 border-b border-border w-full">
                 <h3 className="text-xl font-medium mb-1">Schedule a meeting</h3>
                 <p className="text-sm text-muted-foreground">
                   Book a 30-minute call on Google Meet
                 </p>
               </div>
 
-              <div className="p-4 border-b border-dashed border-border w-full">
+              <div className="p-4 border-b border-border w-full">
                 <h4 className="text-lg font-medium mb-1">
                   30-minute discovery call
                 </h4>
@@ -229,7 +229,7 @@ export default function ContactSection() {
 
             {/* Social Media Links */}
             <div className="flex flex-col items-start w-full">
-              <div className="p-4 border-b border-dashed border-border w-full">
+              <div className="p-4 border-b border-border w-full">
                 <h3 className="text-xl font-medium mb-1">Follow & connect</h3>
                 <p className="text-sm text-muted-foreground">
                   Stay updated with my latest thoughts
@@ -250,7 +250,7 @@ export default function ContactSection() {
                               rel="noopener noreferrer"
                             />
                           }>
-                          <div className="group flex items-center justify-center rounded-3xl border border-dotted border-border bg-card/90 backdrop-blur-3xl p-3 text-muted-foreground shadow-[0_0_10px_3px] shadow-primary/5 transition-all duration-300 hover:-translate-y-1 hover:bg-muted hover:text-link hover:border-primary/30">
+                          <div className="group flex items-center justify-center rounded-3xl border border-border bg-card/90 backdrop-blur-3xl p-3 text-muted-foreground shadow-[0_0_10px_3px] shadow-primary/5 transition-all duration-300 hover:-translate-y-1 hover:bg-muted hover:text-link hover:border-primary/30">
                             <Icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
                           </div>
                         </TooltipTrigger>
