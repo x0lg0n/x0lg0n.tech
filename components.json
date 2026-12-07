@@ -21,5 +21,7 @@
   },
   "menuColor": "default",
   "menuAccent": "subtle",
-  "registries": {}
+  "registries": {
+    "@akoder": "https://akoder.xyz/r/{name}.json"
+  }
 }

@@ -50,6 +50,8 @@ export default function PaletteSidebar() {
       ) {
         return;
       }
+      // ⌘K / Ctrl+K belongs to the command palette — don't also toggle the menu.
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "k" || e.key === "K") {
         setOpen((prev) => !prev);
       }
@@ -59,7 +61,7 @@ export default function PaletteSidebar() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [setOpen]);
 
   React.useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
