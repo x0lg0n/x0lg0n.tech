@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card/70 shadow-sm backdrop-blur-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary hover:shadow-md",
+  "group relative flex flex-col overflow-hidden rounded-xl border border-border shadow-sm backdrop-blur-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-primary hover:shadow-md",
   {
     variants: {
       variant: {

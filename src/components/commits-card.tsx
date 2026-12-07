@@ -251,7 +251,7 @@ export function CommitsCard() {
   const activity = useActivity();
 
   return (
-    <div className="rounded-xl border border-border bg-card/70 p-4 backdrop-blur-sm">
+    <div className="rounded-xl border border-border  p-4 backdrop-blur-sm">
       <div className="text-foreground mb-3 flex items-center justify-between gap-2 text-sm">
         <h3 className="flex items-center gap-2 font-semibold">
           <GitCommitHorizontal
