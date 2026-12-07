@@ -2,8 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
-import { GitHubCalendar } from "react-github-calendar";
 import {
   ArrowUpRight,
   CircleDot,
@@ -19,10 +17,19 @@ import { DATA } from "@/data/resume";
 import { Tag } from "@/components/tag";
 import { cn } from "@/lib/utils";
 import { BlurFade } from "@/components/magicui/blur-fade";
+import {
+  GitHubCalendar,
+  type ContributionDay,
+} from "@/components/ui/github-map";
 
 const BLUR_FADE_DELAY = 0.04;
 
-const emptySubscribe = () => () => {};
+const CALENDAR_CACHE_KEY = "github-calendar-cache";
+const CALENDAR_CACHE_TTL = 24 * 60 * 60 * 1000;
+
+type CalendarResponse = {
+  contributions: ContributionDay[];
+};
 
 const graphColors: Record<Theme, [string, string, string, string, string]> = {
   light: ["#f3f4f6", "#dbe7dd", "#a9cbb2", "#6fa984", "#1a7f37"],
@@ -99,12 +106,8 @@ export default function ContributionsSection() {
   const [loaded, setLoaded] = React.useState(false);
   const [rateLimited, setRateLimited] = React.useState(false);
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
+  const [days, setDays] = React.useState<ContributionDay[]>([]);
   const { theme, accent } = usePalette();
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
 
   React.useEffect(() => {
     const CACHE_KEY = "contributions-cache";
@@ -152,9 +155,47 @@ export default function ContributionsSection() {
     };
   }, []);
 
+  React.useEffect(() => {
+    const CACHE_TTL = CALENDAR_CACHE_TTL;
+    let cancelled = false;
+
+    const apply = (data: ContributionDay[]) => {
+      if (!cancelled) setDays(data);
+    };
+
+    const cached = localStorage.getItem(CALENDAR_CACHE_KEY);
+    if (cached) {
+      try {
+        const parsed = JSON.parse(cached) as { data: ContributionDay[]; ts: number };
+        if (Date.now() - parsed.ts < CACHE_TTL && parsed.data.length > 0) {
+          apply(parsed.data);
+          return;
+        }
+      } catch {
+        // ignore corrupt cache
+      }
+    }
+
+    fetch(`https://github-contributions-api.jogruber.de/v4/${DATA.githubUsername}?y=last`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data: CalendarResponse) => {
+        const contributions = data.contributions ?? [];
+        apply(contributions);
+        if (contributions.length > 0) {
+          localStorage.setItem(
+            CALENDAR_CACHE_KEY,
+            JSON.stringify({ data: contributions, ts: Date.now() })
+          );
+        }
+      })
+      .catch(() => apply([]));
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const colors = buildRamp(theme, accent);
-  const isLightGraph = theme === "light" || theme === "latte";
-  const graphTheme = colors;
 
   return (
     <section id="contributions">
@@ -182,18 +223,12 @@ export default function ContributionsSection() {
       </div>
 
       <div className="w-full border border-border rounded-xl p-4 sm:p-6">
-        {mounted && (
-          <div className="w-full [&_svg]:w-full! [&_svg]:h-auto!">
-            <GitHubCalendar
-              username={DATA.githubUsername}
-              blockSize={12}
-              blockMargin={3}
-              colorScheme={isLightGraph ? "light" : "dark"}
-              theme={{ light: graphTheme, dark: graphTheme }}
-              fontSize={12}
-              showColorLegend={false}
-            />
-          </div>
+        {days.length > 0 ? (
+          <GitHubCalendar data={days} colors={colors} />
+        ) : (
+          <p className="py-4 text-center font-mono text-sm text-muted-foreground">
+            fetching contribution graph…
+          </p>
         )}
       </div>
 
