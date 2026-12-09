@@ -7,6 +7,7 @@ const SHORTCUTS: Record<string, string> = {
   h: "/",
   w: "/work",
   p: "/projects",
+  o: "/open-source",
   b: "/blog",
   g: "/gallery",
   r: "/resume",

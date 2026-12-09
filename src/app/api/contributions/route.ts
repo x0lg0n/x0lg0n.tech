@@ -13,13 +13,15 @@ export interface ContributionItem {
   body: string;
 }
 
-interface IssueResponse {
+interface SearchIssueResponse {
+  number: number;
   title: string;
   html_url: string;
   state: string;
   created_at: string;
-  pull_request?: { merged_at: string | null };
   body: string | null;
+  repository_url: string;
+  pull_request?: { merged_at?: string | null };
 }
 
 const CACHE_TTL = 10 * 60 * 1000;
@@ -79,38 +81,47 @@ function cleanBody(raw: string | null): string {
   return text.slice(0, 240);
 }
 
-async function fetchIssue(
-  repo: string,
-  number: number
-): Promise<ContributionItem | null> {
+/**
+ * One search call per type (PRs / issues) instead of a request per item.
+ * Search results already carry `pull_request.merged_at` and `body`, so no
+ * follow-up fetches are needed. Unauthenticated search allows 10 req/min —
+ * the 10-minute cache above keeps us well under that.
+ */
+async function searchContributions(
+  query: string,
+  type: ContributionItem["type"]
+): Promise<ContributionItem[]> {
   try {
-    const res = await fetch(
-      `https://api.github.com/repos/${repo}/issues/${number}`,
-      {
-        headers: githubHeaders(),
-        cache: "no-store",
-      }
-    );
-    if (res.status === 403 || res.status === 429) {
+    const url =
+      `https://api.github.com/search/issues?q=${encodeURIComponent(query)}` +
+      `&sort=created&order=desc&per_page=100`;
+    const res = await fetch(url, {
+      headers: githubHeaders(),
+      cache: "no-store",
+    });
+    if (res.status === 403 || res.status === 429 || res.status === 401) {
       rateLimited = true;
-      return null;
+      return [];
     }
-    if (!res.ok) return null;
-    const item = (await res.json()) as IssueResponse;
-    const isPr = Boolean(item.pull_request);
-    const merged = isPr && Boolean(item.pull_request?.merged_at);
-    return {
-      type: isPr ? "PR" : "Issue",
-      repo,
-      number,
+    if (!res.ok) return [];
+    const data = (await res.json()) as { items?: SearchIssueResponse[] };
+    return (data.items ?? []).map((item) => ({
+      type,
+      repo: item.repository_url.replace("https://api.github.com/repos/", ""),
+      number: item.number,
       title: item.title,
       url: item.html_url,
-      state: merged ? "merged" : item.state === "open" ? "open" : "closed",
+      state:
+        type === "PR" && item.pull_request?.merged_at
+          ? "merged"
+          : item.state === "open"
+            ? "open"
+            : "closed",
       createdAt: item.created_at,
       body: cleanBody(item.body),
-    };
+    }));
   } catch {
-    return null;
+    return [];
   }
 }
 
@@ -119,13 +130,25 @@ export async function GET() {
     return Response.json({ items: cache.data, rateLimited: false });
   }
 
-  const items = (
-    await Promise.all(
-      DATA.contributions.map((contribution) =>
-        fetchIssue(contribution.repo, contribution.number)
-      )
-    )
-  ).filter((item): item is ContributionItem => item !== null);
+  rateLimited = false;
+  const username = DATA.githubUsername;
+  const [prs, issues] = await Promise.all([
+    searchContributions(`author:${username} type:pr`, "PR"),
+    searchContributions(`author:${username} type:issue`, "Issue"),
+  ]);
+
+  // `type:pr` and `type:issue` are disjoint, but dedupe defensively so the
+  // same item can never render twice in the grouped list.
+  const seen = new Set<string>();
+  const items = [...prs, ...issues].filter((item) => {
+    if (seen.has(item.url)) return false;
+    seen.add(item.url);
+    return true;
+  });
+
+  if (items.length === 0 && rateLimited) {
+    return Response.json({ items: [], rateLimited: true });
+  }
 
   cache = { data: items, at: Date.now() };
   return Response.json({ items, rateLimited });

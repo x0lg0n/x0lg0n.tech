@@ -20,6 +20,7 @@ export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
   { label: "Projects", href: "/projects" },
+  { label: "Open Source", href: "/open-source" },
   { label: "Blog", href: "/blog" },
   { label: "Resume", href: "/resume" },
   { label: "Gallery", href: "/gallery" },
