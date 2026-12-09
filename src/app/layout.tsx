@@ -12,7 +12,7 @@ import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import { OpenPanelComponent } from "@openpanel/nextjs";
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const geist = Geist({
@@ -31,6 +31,15 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
   weight: ["400", "500", "600", "700"],
+});
+
+// Italic serif display face for editorial headings (e.g. the Sponsors section).
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
 });
 
 const jsonLd = [
@@ -122,7 +131,8 @@ export default function RootLayout({
           "min-h-screen bg-background font-sans antialiased relative",
           geist.variable,
           geistMono.variable,
-          bricolage.variable
+          bricolage.variable,
+          instrumentSerif.variable
         )}
       >
         <OpenPanelComponent
