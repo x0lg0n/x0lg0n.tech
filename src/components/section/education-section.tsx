@@ -13,11 +13,14 @@ export default function EducationSection() {
         <BlurFade delay={BLUR_FADE_DELAY * 8}>
           <h2 className="font-heading text-xl font-bold">Education</h2>
         </BlurFade>
-        <div className="flex flex-col gap-8">
+        {/* Same hairline separators as the work section: divide-y between
+            entries, py-4 per entry keeps the original 32px rhythm. */}
+        <div className="flex flex-col divide-y divide-border">
           {DATA.education.map((education, index) => (
             <BlurFade
-              key={education.school}
+              key={`${education.school}-${education.start}`}
               delay={BLUR_FADE_DELAY * 9 + index * 0.05}
+              className="py-4"
             >
               <Link
                 href={education.href}
