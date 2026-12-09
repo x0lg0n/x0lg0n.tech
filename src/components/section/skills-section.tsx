@@ -1,18 +1,13 @@
 "use client";
 
-import { addCollection, Icon } from "@iconify/react";
+import { Icon } from "@iconify/react";
 
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { LogosSwap } from "@/components/logos-swap";
 import { DATA } from "@/data/resume";
-import skillIcons from "@/data/skill-icons.json";
+import { darkIconClass } from "@/lib/iconify";
 
 const BLUR_FADE_DELAY = 0.04;
-
-// Bundled subset of Iconify's devicon set (colored, square) so icons render
-// with no runtime fetch. Regenerate with:
-// curl "https://api.iconify.design/devicon.json?icons=<comma-names>" > src/data/skill-icons.json
-addCollection(skillIcons);
 
 /** Iconify icon name per skill, keyed by DATA.skills name. */
 const SKILL_ICONS: Record<string, string> = {
@@ -76,7 +71,7 @@ export default function SkillsSection() {
                     <Icon
                       icon={skill.icon}
                       aria-hidden
-                      className="size-8 shrink-0"
+                      className={`size-8 shrink-0 ${darkIconClass(skill.icon) ?? ""}`}
                     />
                     <span className="text-sm font-medium text-foreground">
                       {skill.name}

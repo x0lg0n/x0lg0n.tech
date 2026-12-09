@@ -8,6 +8,7 @@ import HolopinSection from "@/components/section/holopin-section";
 import ProjectsSection from "@/components/section/projects-section";
 import SkillsSection from "@/components/section/skills-section";
 import SocialSection from "@/components/section/social-section";
+import { TechStack01 } from "@/components/tech-stack-01";
 import WorkSection from "@/components/section/work-section";
 
 export default function Page() {
@@ -19,6 +20,7 @@ export default function Page() {
       <WorkSection limit={3} />
       <EducationSection />
       <SkillsSection />
+      <TechStack01 />
       <ProjectsSection limit={4} />
       <ContributionsSection />
       <BlogSection />
