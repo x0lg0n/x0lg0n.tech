@@ -1,16 +1,35 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { DATA } from "@/data/resume";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowUpRightIcon, FileText, Mail } from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
 
-export default function AboutSection() {
-  const socials = Object.entries(DATA.contact.social).filter(
-    ([, social]) => social.navbar
-  );
+type AboutLink = {
+  key: string;
+  name: string;
+  href: string;
+  icon: React.ElementType;
+};
 
+const LINKS: AboutLink[] = [
+  { key: "resume", name: "Resume", href: "/resume", icon: FileText },
+  ...Object.values(DATA.contact.social).map((social) => ({
+    key: social.name.toLowerCase(),
+    name: social.name,
+    href: social.url,
+    icon: social.icon,
+  })),
+  {
+    key: "email",
+    name: "Email me",
+    href: `mailto:${DATA.contact.email}`,
+    icon: Mail,
+  },
+];
+
+export default function AboutSection() {
   return (
     <section id="about" className="space-y-5">
       <BlurFade delay={BLUR_FADE_DELAY * 3}>
@@ -24,52 +43,61 @@ export default function AboutSection() {
         </div>
       </BlurFade>
       <BlurFade delay={BLUR_FADE_DELAY * 5}>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
-          <Link
-            href="/resume"
-            className="text-muted-foreground inline-flex items-center gap-1.5 text-sm transition-colors duration-200 hover:text-link">
-            <FileText className="size-4" aria-hidden />
-            Resume
-          </Link>
-          <span
-            aria-hidden
-            className="text-muted-foreground text-xs opacity-40">
-            |
-          </span>
-          {socials.map(([key, social]) => {
-            const Icon = social.icon;
-            const href =
-              social.name === "Send Email" ?
-                `mailto:${DATA.contact.email}`
-              : social.url;
-            const external = href.startsWith("http");
-            return (
-              <span key={key} className="flex items-center gap-x-4">
-                <Link
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="text-muted-foreground inline-flex items-center gap-1.5 text-sm transition-colors duration-200 hover:text-link">
-                  <Icon className="size-4" aria-hidden />
-                  {social.name}
-                </Link>
-                <span
-                  aria-hidden
-                  className="text-muted-foreground text-xs opacity-40">
-                  |
-                </span>
-              </span>
-            );
-          })}
-          <Link
-            href={`mailto:${DATA.contact.email}`}
-            className="group text-muted-foreground inline-flex items-center gap-1 text-sm transition-colors duration-200 hover:text-link">
-            <span>Email me</span>
-            <ArrowRight
-              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden
-            />
-          </Link>
+        <div className="relative overflow-hidden rounded-xl border border-border">
+          {/*
+            Hairline column separators drawn as full-height strips, so the
+            lines span every row: one line at sm (2 cols), two at md (3 cols),
+            none at base — same treatment as SocialLinks01. Row separators
+            come from border-b on the cells, dropped on each breakpoint's
+            last row so no line doubles the box edge.
+          */}
+          <div className="pointer-events-none absolute inset-0 hidden sm:flex">
+            <div className="h-full w-1/2 border-r border-border md:w-1/3" />
+            <div className="hidden h-full w-1/3 border-r border-border md:block" />
+          </div>
+
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+            {LINKS.map(({ key, name, href, icon: Icon }) => {
+              const external = href.startsWith("http");
+              const className =
+                "group flex h-full items-center gap-3 p-4 text-muted-foreground transition-colors " +
+                "hover:bg-accent/50 hover:text-link dark:hover:bg-accent/20";
+              const content = (
+                <>
+                  <Icon className="size-5 shrink-0" aria-hidden />
+                  <span className="flex-1 text-sm font-medium text-foreground">
+                    {name}
+                  </span>
+                  <ArrowUpRightIcon
+                    aria-hidden
+                    className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </>
+              );
+
+              return (
+                <li
+                  key={key}
+                  className="border-border sm:border-b sm:[nth-(5)]:border-b-0 sm:[&:nth-child(6)]:border-b-0 md:[&:nth-child(4)]:border-b-0"
+                >
+                  {href.startsWith("/") ? (
+                    <Link href={href} className={className}>
+                      {content}
+                    </Link>
+                  ) : (
+                    <a
+                      href={href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className={className}
+                    >
+                      {content}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </BlurFade>
     </section>
