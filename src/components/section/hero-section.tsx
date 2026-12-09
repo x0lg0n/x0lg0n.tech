@@ -61,7 +61,10 @@ export default function HeroSection() {
               @
               {DATA.contact.social.X.url.replace(/\/+$/, "").split("/").pop()}
             </Link>
-            <p className="text-base font-medium text-muted-foreground">
+            <p className="mt-1 text-base font-semibold text-foreground">
+              Backend Engineer
+            </p>
+            <p className="mt-0.5 text-base font-medium text-muted-foreground">
               Building{" "}
               <Tooltip>
                 <TooltipTrigger

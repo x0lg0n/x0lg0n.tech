@@ -40,7 +40,7 @@ const jsonLd = [
     "@type": "Person",
     name: DATA.name,
     url: DATA.url,
-    jobTitle: DATA.description,
+    jobTitle: "Backend Engineer",
     description: DATA.description,
     image: `${DATA.url}${DATA.avatarUrl}`,
     address: {
@@ -64,6 +64,17 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  keywords: [
+    "Backend Engineer",
+    "Software Engineer",
+    "APIs",
+    "Distributed Systems",
+    "System Design",
+    "Node.js",
+    "PostgreSQL",
+    "Payment Infrastructure",
+    DATA.name,
+  ],
   openGraph: {
     title: `${DATA.name}`,
     description: DATA.description,
