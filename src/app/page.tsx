@@ -6,10 +6,15 @@ import EducationSection from "@/components/section/education-section";
 import ExperienceSection from "@/components/section/experience-section";
 import HeroSection from "@/components/section/hero-section";
 import HolopinSection from "@/components/section/holopin-section";
+import InsightsSection from "@/components/section/insights-section";
 import ProjectsSection from "@/components/section/projects-section";
 import SkillsSection from "@/components/section/skills-section";
 import SocialSection from "@/components/section/social-section";
 import { TechStack01 } from "@/components/tech-stack-01";
+
+// Regenerate the homepage every 5 minutes so the Site Analytics section
+// (hits.sh / OpenPanel) and the latest blog list stay fresh in production.
+export const revalidate = 300;
 
 export default function Page() {
   return (
@@ -23,6 +28,7 @@ export default function Page() {
       <TechStack01 />
       <ProjectsSection limit={4} />
       <ContributionsSection />
+      <InsightsSection />
       <BlogSection />
       <SocialSection />
       <ContactSection />
