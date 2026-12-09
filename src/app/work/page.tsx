@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/page-header";
-import WorkSection from "@/components/section/work-section";
+import ExperienceSection from "@/components/section/experience-section";
 import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function WorkPage() {
         count={DATA.work.length}
         description="Places where I've shipped code and grown as an engineer."
       />
-      <WorkSection />
+      <ExperienceSection showViewMore={false} />
     </main>
   );
 }
