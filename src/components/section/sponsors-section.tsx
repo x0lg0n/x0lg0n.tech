@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Icon } from "@iconify/react";
 import { Plus } from "lucide-react";
+import { Stitch } from "trazo-stickers";
 import {
   DONATION_PLATFORMS,
   SPONSORS,
@@ -159,7 +160,8 @@ function SponsorTile({ sponsor }: { sponsor: Sponsor }) {
  * monospace intro, then two rows of colored app-icon tiles — row one is
  * the sponsor project tiles (leading with the "+" checkout tile), row two
  * is the donation platforms — each with a 3D hover tilt and the hero's
- * monospace tooltip. The Totoro sticker sits on the right.
+ * monospace tooltip. A Stitch sticker from trazo-stickers sits on the
+ * right with an idle bob and a springy hover pop.
  */
 export default function SponsorsSection() {
   return (
@@ -222,15 +224,13 @@ export default function SponsorsSection() {
                 </div>
               </div>
 
-              {/* Hand-drawn forest spirit guarding the wall. */}
-              {/* eslint-disable-next-line @next/next/no-img-element -- inline SVG sticker; next/image adds no value for a local vector */}
-              <img
-                src="/totoro.svg"
-                alt=""
-                aria-hidden
-                className="totoro-float w-28 shrink-0 select-none sm:w-32 md:w-40"
-                loading="lazy"
-              />
+              {/* Hand-drawn Stitch sticker guarding the wall. */}
+              <span className="sticker-float inline-flex shrink-0 cursor-pointer select-none">
+                <Stitch
+                  size={128}
+                  className="sticker-hover h-auto w-28 sm:w-32 md:w-40"
+                />
+              </span>
             </div>
           </div>
         </BlurFade>
