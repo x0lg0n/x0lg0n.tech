@@ -1,8 +1,10 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { PageHeader } from "@/components/page-header";
+import { PostNav } from "@/components/post-nav";
 import { Tag } from "@/components/tag";
 import { DATA } from "@/data/resume";
 import { getExternalPosts } from "@/lib/feeds";
+import { getPostNav } from "@/lib/post-nav";
 import { ArrowUpRight, Tags } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,6 +60,8 @@ export default async function ExternalPostPage({
   if (!post) {
     notFound();
   }
+
+  const { newer, older } = await getPostNav(slug);
 
   return (
     <article className="flex flex-col gap-8">
@@ -122,6 +126,9 @@ export default async function ExternalPostPage({
           className="prose max-w-full dark:prose-invert leading-relaxed"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
+      </BlurFade>
+      <BlurFade delay={0.1}>
+        <PostNav newer={newer} older={older} />
       </BlurFade>
     </article>
   );

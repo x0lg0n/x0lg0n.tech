@@ -1,9 +1,11 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import MarkdownContent from "@/components/markdown-content";
 import { PageHeader } from "@/components/page-header";
+import { PostNav } from "@/components/post-nav";
 import { Tag } from "@/components/tag";
 import { posts, readingTime } from "@/data/posts";
 import { DATA } from "@/data/resume";
+import { getPostNav } from "@/lib/post-nav";
 import { Tags } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -61,24 +63,63 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.summary,
-    datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
-    author: {
-      "@type": "Person",
-      name: DATA.name,
-      url: DATA.url,
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.summary,
+      datePublished: post.publishedAt,
+      dateModified: post.publishedAt,
+      inLanguage: "en",
+      author: {
+        "@type": "Person",
+        name: DATA.name,
+        url: DATA.url,
+      },
+      publisher: {
+        "@type": "Person",
+        name: DATA.name,
+        url: DATA.url,
+        image: {
+          "@type": "ImageObject",
+          url: `${DATA.url}${DATA.avatarUrl}`,
+        },
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${DATA.url}/blog/${post.slug}`,
+      },
+      ...(post.image ? { image: `${DATA.url}${post.image}` } : {}),
+      keywords: post.tags.join(", "),
     },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${DATA.url}/blog/${post.slug}`,
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: DATA.url,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Blog",
+          item: `${DATA.url}/blog`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: post.title,
+          item: `${DATA.url}/blog/${post.slug}`,
+        },
+      ],
     },
-    keywords: post.tags.join(", "),
-  };
+  ];
+
+  const { newer, older } = await getPostNav(slug);
 
   return (
     <article className="flex flex-col gap-8">
@@ -138,6 +179,9 @@ export default async function BlogPostPage({
         <div className="prose max-w-full dark:prose-invert leading-relaxed">
           <MarkdownContent content={post.content} rehypePlugins={[rehypeRaw]} />
         </div>
+      </BlurFade>
+      <BlurFade delay={0.1}>
+        <PostNav newer={newer} older={older} />
       </BlurFade>
     </article>
   );
