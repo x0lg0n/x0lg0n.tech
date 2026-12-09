@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "trazo-illustration-style": {
+      "commit": "242fce6a4ced6ee06fa64e9fca056810b17e55d1",
+      "computedHash": "de94d813ecf7c3b1be222c1b69b8d81834739890e5f17aff391b0e30c909e0e7",
+      "skillPath": "skills/trazo-illustration-style/SKILL.md",
+      "source": "AdityaKodez/trazo",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
