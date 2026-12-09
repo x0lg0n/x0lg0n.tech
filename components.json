@@ -23,6 +23,7 @@
   "menuAccent": "subtle",
   "registries": {
     "@akoder": "https://akoder.xyz/r/{name}.json",
-    "@ncdai": "https://chanhdai.com/r/{name}.json"
+    "@ncdai": "https://chanhdai.com/r/{name}.json",
+    "@bklit": "https://ui.bklit.com/r/{name}.json"
   }
 }

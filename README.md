@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# x0lg0n.tech
+
+The personal portfolio site of **Siddhartha Kunwar** — a fully data-driven Next.js site with a blog, project showcase, resume variants, GitHub contributions map, gallery, and a command palette. Dark/light themes, smooth scrolling, and a responsive layout out of the box.
+
+> Want a site like this of your own? Fork it, replace the content in `src/data/`, swap the images in `public/`, and deploy — the design system stays, the story becomes yours.
+
+## Features
+
+- **Homepage sections** — hero, about, work experience, education, skills (auto-cycling logo swap), tech stack, featured projects, GitHub contributions, blog, socials, and contact
+- **Blog** — markdown posts with syntax highlighting (Shiki), tags, reading time, plus a generated RSS feed and sitemap
+- **Projects & gallery** — slugged project pages with like buttons, and an image gallery
+- **Resume variants** — switchable resume views (e.g. Full Stack / Backend) with printable PDFs
+- **Command palette** — `Cmd/Ctrl+K` for navigation, `K` for the sidebar menu
+- **Dark / light theme** — follows `prefers-color-scheme`, toggleable from the dock
+- **Smooth scrolling** (Lenis) and blur-fade entrance animations
+- **Analytics & view counters** — OpenPanel analytics and per-page view counts
+- **Cal.com meeting booking** embedded in the contact section
+- **Mobile-first responsive** layout with no horizontal overflow
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) (App Router) · [React 19](https://react.dev) · [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS v4](https://tailwindcss.com) with shadcn/ui-style components
+- [Iconify](https://iconify.design) icons, bundled as JSON subsets — no runtime API calls
+- [Lenis](https://lenis.darkroom.engineering/) smooth scroll · [cmdk](https://cmdk.paco.me) command palette · [react-markdown](https://github.com/remarkjs/react-markdown) + [Shiki](https://shiki.style)
+- [pnpm](https://pnpm.io) for package management
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js **20.9+**
+- pnpm **10** (pinned via the `packageManager` field — `corepack enable` or `npm i -g pnpm`)
+
+### Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/x0lg0n/x0lg0n.tech.git
+cd x0lg0n.tech
+pnpm install
+cp .env.example .env   # Windows: copy .env.example .env
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable        | Required             | Description                                                                                                                       |
+| --------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `GITHUB_TOKEN`  | Optional (recommended) | GitHub token for the `/api/contributions` route — avoids rate limits and shows PR/issue data. Public data only; **no scopes needed**: <https://github.com/settings/tokens> |
 
-## Learn More
+The site runs with zero env vars — everything else (analytics client ID, etc.) is configured in code.
 
-To learn more about Next.js, take a look at the following resources:
+### Production Build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm build
+pnpm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                    # App Router routes
+│   ├── page.tsx            #   composes the homepage sections in order
+│   ├── blog/ projects/     #   blog + project pages (with [slug] routes)
+│   ├── gallery/ work/      #   gallery and full work-history pages
+│   ├── resume/             #   printable resume view
+│   ├── rss.xml/ sitemap.ts #   generated feed + sitemap
+│   └── api/                #   contributions, views, tweet-video endpoints
+├── components/
+│   ├── section/            # one component per homepage section
+│   ├── magicui/            # animation primitives (BlurFade, etc.)
+│   └── ui/                 # shared UI primitives
+├── data/                   # ALL site content — edit these, not the components
+│   ├── resume.tsx          #   profile, nav, skills, socials, work & education
+│   ├── resume-variants.ts  #   resume variants (headline, summary, projects)
+│   ├── projects.ts         #   featured projects
+│   ├── posts.ts            #   blog posts (markdown)
+│   ├── gallery.ts          #   gallery images
+│   ├── feeds.ts            #   external feed items
+│   └── *-icons.json        #   bundled Iconify icon subsets
+├── lib/                    # helpers (iconify registration, utils)
+└── hooks/                  # shared hooks
+public/                     # images, resume PDFs, QR code
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Customizing It for Yourself
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Content** — everything user-facing lives in `src/data/`. Start with `resume.tsx` (name, about, skills, social links, work history), then `projects.ts`, `posts.ts`, `gallery.ts`.
+2. **Images & PDFs** — replace the files in `public/` (`me.jpg`, `resume/*.pdf`, `images/`).
+3. **Sections** — reorder or remove homepage sections in `src/app/page.tsx`; each one lives in `src/components/section/`.
+4. **Icons** — rendered through Iconify from bundled collection subsets (so there are no runtime API fetches). To add one:
+   - pick a name on [iconify.design](https://iconify.design) (sets in use: `devicon`, `logos`);
+   - regenerate the subset:
+     ```bash
+     curl "https://api.iconify.design/devicon.json?icons=<name1,name2>" > src/data/devicon-icons.json
+     curl "https://api.iconify.design/logos.json?icons=<name1,name2>"   > src/data/logos-icons.json
+     ```
+   - reference it from the data (see `SKILL_ICONS` in `skills-section.tsx` or the `icon` fields in `tech-stack-01.tsx`).
+
+## Credits
+
+- [Magic UI](https://magicui.design) — animation components
+- [shadcn/ui](https://ui.shadcn.com) and the [@ncdai](https://ncdai.com) registry blocks
+- [Iconify](https://iconify.design) for the [devicon](https://github.com/devicons/devicon) and [logos](https://icon-sets.iconify.design/logos/) icon sets
+- [Lenis](https://lenis.darkroom.engineering/), [cmdk](https://cmdk.paco.me), [react-markdown](https://github.com/remarkjs/react-markdown), [Shiki](https://shiki.style)
+
+## License
+
+MIT — see [LICENSE](./LICENSE). Use it, fork it, make it yours.
