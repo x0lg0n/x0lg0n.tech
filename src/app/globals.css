@@ -631,3 +631,22 @@ pre.shiki span {
 @utility screen-line-bottom {
     @apply relative after:absolute after:bottom-0 after:left-[-100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-line;
 }
+/* Gentle idle bob for the Totoro sticker in the Sponsors section. */
+@keyframes totoro-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.totoro-float {
+    animation: totoro-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .totoro-float {
+        animation: none;
+    }
+}

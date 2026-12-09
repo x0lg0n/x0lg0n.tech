@@ -3,6 +3,11 @@
 import * as React from "react";
 
 import { BlurFade } from "@/components/magicui/blur-fade";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { Icon } from "@iconify/react";
 import { Plus } from "lucide-react";
 import {
@@ -21,7 +26,7 @@ const BLUR_FADE_DELAY = 0.04;
 const TILT_MAX_DEG = 25;
 
 interface AppIconTileProps {
-  /** Tooltip headline (monospace, first line). */
+  /** Tooltip headline (first line). */
   title: string;
   /** Tooltip second line. */
   detail?: string;
@@ -37,10 +42,10 @@ interface AppIconTileProps {
 
 /**
  * App-icon tile: rounded-square brand tile that tilts in 3D toward the
- * pointer (disabled under prefers-reduced-motion) and shows a cream
- * monospace tooltip above it on hover/focus — matching the reference design.
- * The tooltip sits OUTSIDE the transformed element so the tilt doesn't
- * skew it.
+ * pointer (disabled under prefers-reduced-motion) and shows the same
+ * Base UI tooltip the hero uses — dark popup with an arrow, monospace
+ * text — above it on hover/focus. The tooltip renders in a portal, so
+ * the tilt never skews it.
  */
 function AppIconTile({
   title,
@@ -75,47 +80,41 @@ function AppIconTile({
   };
 
   return (
-    <span className="group relative block">
-      <a
-        ref={tileRef}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={ariaLabel}
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-        style={{
-          ...style,
-          transition: "transform 180ms ease-out, box-shadow 200ms ease-out",
-        }}
-        className={cn(
-          "relative flex size-16 shrink-0 items-center justify-center rounded-2xl will-change-transform sm:size-[72px]",
-          "hover:z-10 hover:shadow-[0_14px_30px_rgba(0,0,0,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-          className,
-        )}
-      >
-        {children}
-        {badge}
-      </a>
-
-      {/* Cream monospace tooltip — sibling of the tilted tile so it stays flat. */}
-      <span
-        role="tooltip"
-        className={cn(
-          "pointer-events-none absolute bottom-full left-1/2 z-50 mb-3",
-          "-translate-x-1/2 translate-y-1 scale-95",
-          "w-max max-w-[17rem] rounded-xl border border-black/10 bg-[#f4efe2] px-3.5 py-2.5 text-left font-mono text-xs leading-snug text-neutral-900 opacity-0 shadow-[0_12px_32px_rgba(0,0,0,0.28)]",
-          "transition-all duration-150 ease-out",
-          "group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100",
-          "group-has-focus-visible:translate-y-0 group-has-focus-visible:scale-100 group-has-focus-visible:opacity-100",
-        )}
-      >
-        <span className="block whitespace-nowrap">{title}</span>
-        {detail ? (
-          <span className="block whitespace-nowrap text-neutral-500">{detail}</span>
-        ) : null}
-      </span>
-    </span>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <a
+            ref={tileRef}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ariaLabel}
+            onMouseMove={handleMove}
+            onMouseLeave={handleLeave}
+            style={{
+              ...style,
+              transition: "transform 180ms ease-out, box-shadow 200ms ease-out",
+            }}
+            className={cn(
+              "relative flex size-16 shrink-0 items-center justify-center rounded-2xl will-change-transform sm:size-[72px]",
+              "hover:z-10 hover:shadow-[0_14px_30px_rgba(0,0,0,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+              className,
+            )}
+          >
+            {children}
+            {badge}
+          </a>
+        }
+      />
+      <TooltipContent side="top" className="font-mono text-xs">
+        <span className="flex flex-col gap-0.5 text-left">
+          <span>{title}</span>
+          {detail ? (
+            <span className="text-background/70">{detail}</span>
+          ) : null}
+        </span>
+      </TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -157,9 +156,10 @@ function SponsorTile({ sponsor }: { sponsor: Sponsor }) {
 
 /**
  * Sponsor wall in the design reference's style: an italic serif heading,
- * monospace intro, then a grid of colored app-icon tiles — sponsors, a "+"
- * checkout tile, and the donation platforms — each with a 3D hover tilt and
- * a cream tooltip, plus the handwritten signature on the right.
+ * monospace intro, then two rows of colored app-icon tiles — row one is
+ * the sponsor project tiles (leading with the "+" checkout tile), row two
+ * is the donation platforms — each with a 3D hover tilt and the hero's
+ * monospace tooltip. The Totoro sticker sits on the right.
  */
 export default function SponsorsSection() {
   return (
@@ -177,44 +177,60 @@ export default function SponsorsSection() {
               humans below. Fancy joining them?
             </p>
 
-            <div className="flex items-center justify-between gap-6">
-              <div className="flex max-w-110 flex-wrap gap-3">
-                {SPONSORS.map((sponsor) => (
-                  <SponsorTile key={sponsor.name} sponsor={sponsor} />
-                ))}
+            <div className="flex flex-wrap items-end justify-between gap-8">
+              <div className="flex flex-col gap-4">
+                {/* Row 1 — sponsor project tiles. */}
+                <div className="flex flex-wrap items-center gap-3">
+                  {SPONSORS.map((sponsor) => (
+                    <SponsorTile key={sponsor.name} sponsor={sponsor} />
+                  ))}
 
-                <AppIconTile
-                  href={SPONSORSHIP_URL}
-                  title="Become a supporter"
-                  detail="$5 · Once. Here for good."
-                  ariaLabel="Become a sponsor"
-                  className="bg-[#171717] text-white hover:shadow-[0_14px_30px_rgba(0,0,0,0.5)]"
-                >
-                  <Plus className="size-7" />
-                </AppIconTile>
-
-                {DONATION_PLATFORMS.map((platform) => (
                   <AppIconTile
-                    key={platform.id}
-                    href={platform.url}
-                    title={platform.name}
-                    detail={platform.description}
-                    ariaLabel={`Support on ${platform.name}`}
-                    className="hover:shadow-[0_14px_30px_rgba(0,0,0,0.35)]"
-                    style={{
-                      backgroundColor: platform.color,
-                      color: platform.logoColor,
-                    }}
-                    badge={<PlusBadge />}
+                    href={SPONSORSHIP_URL}
+                    title="Become a supporter"
+                    detail="$5 · Once. Here for good."
+                    ariaLabel="Become a sponsor"
+                    className="bg-[#171717] text-white hover:shadow-[0_14px_30px_rgba(0,0,0,0.5)]"
                   >
-                    <Icon
-                      icon={`simple-icons:${platform.icon}`}
-                      className="size-7 sm:size-8"
-                      aria-hidden
-                    />
+                    <Plus className="size-7" />
                   </AppIconTile>
-                ))}
+                </div>
+
+                {/* Row 2 — donation platforms. */}
+                <div className="flex flex-wrap items-center gap-3">
+                  {DONATION_PLATFORMS.map((platform) => (
+                    <AppIconTile
+                      key={platform.id}
+                      href={platform.url}
+                      title={platform.name}
+                      detail={platform.description}
+                      ariaLabel={`Support on ${platform.name}`}
+                      className="hover:shadow-[0_14px_30px_rgba(0,0,0,0.35)]"
+                      style={{
+                        backgroundColor: platform.color,
+                        color: platform.logoColor,
+                      }}
+                      badge={<PlusBadge />}
+                    >
+                      <Icon
+                        icon={`simple-icons:${platform.icon}`}
+                        className="size-7 sm:size-8"
+                        aria-hidden
+                      />
+                    </AppIconTile>
+                  ))}
+                </div>
               </div>
+
+              {/* Hand-drawn forest spirit guarding the wall. */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- inline SVG sticker; next/image adds no value for a local vector */}
+              <img
+                src="/totoro.svg"
+                alt=""
+                aria-hidden
+                className="totoro-float w-28 shrink-0 select-none sm:w-32 md:w-40"
+                loading="lazy"
+              />
             </div>
           </div>
         </BlurFade>
