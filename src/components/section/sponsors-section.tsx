@@ -169,7 +169,7 @@ export default function SponsorsSection() {
       <div className="">
         <BlurFade delay={BLUR_FADE_DELAY * 23}>
           <div className="flex flex-col gap-7">
-            <h2 className="font-family-name:[(-font-instrument-serif)] text-4xl italic tracking-tight md:text-5xl">
+            <h2 className="font-[family-name:var(--font-instrument-serif)] text-4xl italic tracking-tight md:text-5xl">
               Sponsors
             </h2>
 
