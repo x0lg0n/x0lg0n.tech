@@ -92,3 +92,71 @@ export const SPONSORSHIP_URL = "https://polar.sh/x0lg0n";
 /** Section copy — mirrors the sponsor blurb from the design reference. */
 export const SPONSOR_BLURB =
   "Sponsorship helps cover the costs of hosting, domains, and developer tooling, allowing me to keep creating and maintaining open-source projects.";
+
+/**
+ * Where "Already paid? Claim it" sends buyers — the page a sponsor claims
+ * their tile on after checkout (PLACEHOLDER, same caveat as above).
+ */
+export const SPONSOR_CLAIM_URL = "https://polar.sh/x0lg0n/claim";
+
+/** /sponsor hero copy. */
+export const SPONSOR_HERO = {
+  headline: "Sponsor the work.",
+  subline: "A little support goes a long way.",
+  body: "Everything on this site is built and paid for out of pocket: the components, the case studies, the small experiments. Your support keeps it independent and ad free. Five dollars, once, and your name and logo stay permanently across 4 core surfaces: home, components, testimonials, and this sponsor page.",
+  primaryCta: { label: "Take a seat, $5", href: SPONSORSHIP_URL },
+  secondaryCta: { label: "Already paid? Claim it", href: SPONSOR_CLAIM_URL },
+  footnoteLead: "One payment, no subscription.",
+  footnoteQuestion: "Questions?",
+  footnoteLinkLabel: "DM me on X",
+} as const;
+
+/** Numbered "What a seat does" items on /sponsor. */
+export interface SeatBenefit {
+  number: string;
+  title: string;
+  body: string;
+}
+
+export const SEAT_BENEFITS: SeatBenefit[] = [
+  {
+    number: "01",
+    title: "Keeps it free",
+    body: "The registry, the writeups, the demos. Seats keep all of it open and ad free.",
+  },
+  {
+    number: "02",
+    title: "Pays the bills",
+    body: "Domain, hosting, and the tools behind the site. Boring costs, covered on time.",
+  },
+  {
+    number: "03",
+    title: "Funds the weird stuff",
+    body: "Small experiments and useful components exist because someone backed them early.",
+  },
+];
+
+/** Numbered "How it works" items on /sponsor. */
+export interface HowItWorksStep {
+  number: string;
+  title: string;
+  body: string;
+}
+
+export const HOW_IT_WORKS: HowItWorksStep[] = [
+  {
+    number: "01",
+    title: "Take a seat",
+    body: "Checkout takes about a minute. $5 once, nothing recurring.",
+  },
+  {
+    number: "02",
+    title: "Make it yours",
+    body: "Right after payment, add your name, link, and logo on the claim page.",
+  },
+  {
+    number: "03",
+    title: "Join the supporters",
+    body: "One deploy later, your name and logo join the supporters permanently across /, /components, /testimonials, and /sponsor.",
+  },
+];
