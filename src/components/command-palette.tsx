@@ -10,6 +10,7 @@ import {
   ExternalLink,
   FileText,
   Folder,
+  HeartHandshake,
   House,
   Image as ImageIcon,
   Link2,
@@ -39,6 +40,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   Blog: <Newspaper className="size-4" />,
   Resume: <FileText className="size-4" />,
   Gallery: <ImageIcon className="size-4" />,
+  Sponsor: <HeartHandshake className="size-4" />,
 };
 
 const NAV_SHORTCUTS: Record<string, string> = {
@@ -48,6 +50,7 @@ const NAV_SHORTCUTS: Record<string, string> = {
   Blog: "B",
   Resume: "R",
   Gallery: "G",
+  Sponsor: "S",
 };
 
 function copyText(text: string) {

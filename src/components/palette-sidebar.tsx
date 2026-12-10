@@ -24,6 +24,7 @@ export const NAV_LINKS = [
   { label: "Blog", href: "/blog" },
   { label: "Resume", href: "/resume" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Sponsor", href: "/sponsor" },
 ];
 
 export default function PaletteSidebar() {

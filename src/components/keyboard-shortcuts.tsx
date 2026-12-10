@@ -11,6 +11,7 @@ const SHORTCUTS: Record<string, string> = {
   b: "/blog",
   g: "/gallery",
   r: "/resume",
+  s: "/sponsor",
 };
 
 export function KeyboardShortcuts() {
