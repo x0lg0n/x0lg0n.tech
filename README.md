@@ -46,11 +46,14 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Environment Variables
 
-| Variable        | Required             | Description                                                                                                                       |
-| --------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `GITHUB_TOKEN`  | Optional (recommended) | GitHub token for the `/api/contributions` route — avoids rate limits and shows PR/issue data. Public data only; **no scopes needed**: <https://github.com/settings/tokens> |
+| Variable                 | Required                | Description |
+| ------------------------ | ----------------------- | ----------- |
+| `GITHUB_TOKEN`           | Optional (recommended)  | GitHub token for the `/api/contributions` route — avoids API rate limits and enables authenticated contribution searches. Public data only; **no scopes needed**: <https://github.com/settings/tokens> |
+| `OPENPANEL_PROJECT_ID`   | Optional as a set        | OpenPanel project ID used by server-side analytics queries. |
+| `OPENPANEL_CLIENT_ID`    | Optional as a set        | OpenPanel read/root API client ID; set this with the project ID and secret. |
+| `OPENPANEL_CLIENT_SECRET` | Optional as a set       | OpenPanel read/root API client secret. |
 
-The site runs with zero env vars — everything else (analytics client ID, etc.) is configured in code.
+The site runs with zero environment variables. Set `GITHUB_TOKEN` on its own, or set all three `OPENPANEL_*` variables together; partial OpenPanel configuration is ignored by `src/lib/stats.ts`. The browser-side OpenPanel client ID remains configured in `src/app/layout.tsx`.
 
 ### Production Build
 
@@ -81,7 +84,7 @@ src/
 │   ├── posts.ts            #   blog posts (markdown)
 │   ├── gallery.ts          #   gallery images
 │   ├── feeds.ts            #   external feed items
-│   └── *-icons.json        #   bundled Iconify icon subsets
+│   └── *-icons.json        #   bundled devicon, logos, and simple-icons subsets
 ├── lib/                    # helpers (iconify registration, utils)
 └── hooks/                  # shared hooks
 public/                     # images, resume PDFs, QR code
@@ -93,11 +96,12 @@ public/                     # images, resume PDFs, QR code
 2. **Images & PDFs** — replace the files in `public/` (`me.jpg`, `resume/*.pdf`, `images/`).
 3. **Sections** — reorder or remove homepage sections in `src/app/page.tsx`; each one lives in `src/components/section/`.
 4. **Icons** — rendered through Iconify from bundled collection subsets (so there are no runtime API fetches). To add one:
-   - pick a name on [iconify.design](https://iconify.design) (sets in use: `devicon`, `logos`);
+   - pick a name on [iconify.design](https://iconify.design) (sets in use: `devicon`, `logos`, `simple-icons`);
    - regenerate the subset:
      ```bash
      curl "https://api.iconify.design/devicon.json?icons=<name1,name2>" > src/data/devicon-icons.json
      curl "https://api.iconify.design/logos.json?icons=<name1,name2>"   > src/data/logos-icons.json
+     curl "https://api.iconify.design/simple-icons.json?icons=<name1,name2>" > src/data/simple-icons-icons.json
      ```
    - reference it from the data (see `SKILL_ICONS` in `skills-section.tsx` or the `icon` fields in `tech-stack-01.tsx`).
 

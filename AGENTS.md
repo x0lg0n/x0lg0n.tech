@@ -30,7 +30,7 @@ Personal portfolio site of Siddhartha Kunwar. Next.js 16 (App Router) + React 19
 ## Conventions & Gotchas
 
 - **`addCollection()` from `@iconify/react` is client-only.** Only import `@/lib/iconify` from components that start with `"use client"` — importing it from a server component crashes SSR ("Attempted to call addCollection() from the server").
-- **Icons are bundled, never fetched at runtime.** They live as collection JSON subsets in `src/data/devicon-icons.json` and `src/data/logos-icons.json`. Regenerate with the `curl` commands documented in `src/lib/iconify.ts`, and keep the icon names referenced by `SKILL_ICONS` (skills-section) and the `icon` fields (`tech-stack-01.tsx`) inside those subsets.
+- **Icons are bundled, never fetched at runtime.** They live as collection JSON subsets in `src/data/devicon-icons.json`, `src/data/logos-icons.json`, and `src/data/simple-icons-icons.json`. Regenerate with the `curl` commands documented in `src/lib/iconify.ts`, and keep the icon names referenced by `SKILL_ICONS` (skills-section) and the `icon` fields (`tech-stack-01.tsx`) inside those subsets.
 - **Dark-mode icon legibility:** black brand logos (Rust, Express, Next.js, AWS) get flipped to white via `darkIconClass()` in `src/lib/iconify.ts`. If you add another black-on-transparent logo, add it to that map.
 - Content is configured for the owner (name, links, analytics client ID in `layout.tsx`) — when forking, replace those in `src/data/` and `src/app/layout.tsx`.
 
