@@ -70,8 +70,36 @@ export default async function ProjectPage({
     notFound();
   }
 
+  // CreativeWork schema for the case study — audit gap (project pages
+  // previously shipped metadata only).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.description,
+    url: `${DATA.url}/projects/${project.slug}`,
+    datePublished: project.date,
+    keywords: project.technologies.join(", "),
+    author: {
+      "@type": "Person",
+      name: DATA.name,
+      url: DATA.url,
+    },
+    ...(project.image
+      ? {
+          image: project.image.startsWith("http")
+            ? project.image
+            : `${DATA.url}${project.image}`,
+        }
+      : {}),
+  };
+
   return (
     <article className="flex flex-col gap-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHeader
         crumbs={[
           { label: "projects", href: "/projects" },
