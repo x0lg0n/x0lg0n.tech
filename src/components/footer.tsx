@@ -70,6 +70,17 @@ export default function Footer() {
             </span>
             <span className="text-foreground text-sm font-medium">All Services Nominal</span>
           </div>
+
+          <span className="text-border hidden md:inline">-</span>
+
+          <a
+            href="https://portfolios.here/siddhartha-kunwar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground whitespace-nowrap transition-colors hover:text-link"
+          >
+            On portfolios.here
+          </a>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 md:justify-end">

@@ -25,6 +25,11 @@ He goes by the handle x0lg0n on GitHub, X, and DEV. His recent work covers the S
 - [Gallery](https://x0lg0n.tech/gallery): photography.
 - [Sponsor](https://x0lg0n.tech/sponsor): support the site.
 
+## Contact
+
+- Email: [kumarsiddharthakain@gmail.com](mailto:kumarsiddharthakain@gmail.com)
+- Contact section on the site: https://x0lg0n.tech/#contact
+
 ## Optional
 
 - [GitHub](https://github.com/x0lg0n)
