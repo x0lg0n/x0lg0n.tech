@@ -17,7 +17,6 @@ import {
   SPONSORSHIP_URL,
   type Sponsor,
 } from "@/data/support";
-// Registers the bundled icon subsets (client-only, same pattern as tech-stack).
 import "@/lib/iconify";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +26,6 @@ const BLUR_FADE_DELAY = 0.04;
 const TILT_MAX_DEG = 25;
 
 interface AppIconTileProps {
-  /** Tooltip headline (first line). */
   title: string;
   /** Tooltip second line. */
   detail?: string;
