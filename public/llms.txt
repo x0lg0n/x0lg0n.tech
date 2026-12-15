@@ -1,0 +1,34 @@
+# Siddhartha Kunwar (x0lg0n)
+
+> Siddhartha Kunwar is a backend and full-stack engineer who builds APIs, distributed systems, and payment infrastructure, and publishes case studies, components, and tutorials on x0lg0n.tech.
+
+He goes by the handle x0lg0n on GitHub, X, and DEV. His recent work covers the Stellar network, NestJS and Node.js services, PostgreSQL, and AI-assisted developer tooling. The site is his canonical home: every project case study, the resume, and original articles live there, while longer-form DEV posts are syndicated with canonical links back.
+
+## Projects
+
+- [Orka — AI Financial OS](https://x0lg0n.tech/projects/orka): flagship case study — AI-assisted financial operating system.
+- [Finsight API](https://x0lg0n.tech/projects/finsight-api): financial insights API case study.
+- [RemitFlow](https://x0lg0n.tech/projects/remitflow): remittance flow case study.
+- [All projects](https://x0lg0n.tech/projects): full index of case studies with challenge, strategy, and results for each.
+
+## Articles
+
+- [Blog index](https://x0lg0n.tech/blog): original posts plus syndicated DEV articles.
+- [Blockchain Development for Beginners](https://x0lg0n.tech/blog/blockchain-development-for-beginners): hands-on introductory tutorial with code.
+
+## Pages
+
+- [Home](https://x0lg0n.tech/): profile, experience, skills, and featured work.
+- [Work experience](https://x0lg0n.tech/work): roles and shipping history.
+- [Resume](https://x0lg0n.tech/resume): full resume.
+- [Open source](https://x0lg0n.tech/open-source): organizations, repositories, pull requests, and issues.
+- [Gallery](https://x0lg0n.tech/gallery): photography.
+- [Sponsor](https://x0lg0n.tech/sponsor): support the site.
+
+## Optional
+
+- [GitHub](https://github.com/x0lg0n)
+- [LinkedIn](https://linkedin.com/in/siddhartha-kunwar)
+- [X](https://x.com/x0lg0n)
+- [YouTube](https://youtube.com/@siddhartha.builds)
+- [RSS feed](https://x0lg0n.tech/rss.xml)
