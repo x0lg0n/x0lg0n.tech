@@ -117,7 +117,7 @@ export const DATA: Data = {
   coordinates: "28.6289016° N, 77.2049872° E",
   githubUsername: "x0lg0n",
   description:
-    "Software Engineer. I build things for the web and love turning ideas into products.",
+    "Backend Engineer. I build APIs, distributed systems and payment infrastructure — turning ideas into reliable products.",
   building: {
     name: "Orka",
     href: "https://orkahq.vercel.app/",
@@ -125,7 +125,7 @@ export const DATA: Data = {
       "The AI-powered financial operating system for freelancers, agencies, and service businesses, powered by Stellar — ship invoices, track payments, and get AI-driven financial insights from one dashboard.",
   },
   summary:
-    "Currently leading frontend and product work on [Orka](https://orkahq.vercel.app/) — an AI-powered financial operating system for freelancers and agencies on [Stellar](https://stellar.org/) ([Genesis-360](https://github.com/Genesis-360)). I also contribute to [Oreenza](https://oreenza.com/), shipping high-performance client websites for real businesses.\n I’ve built payment routers, zero-knowledge apps, real-time systems, and full-stack platforms. Open-source contributor ([GSSoC 2024,2025 & 2026](https://gssoc.girlscript.org/)), build-in-public developer, and currently exploring system design & Blockchain Developement — check out my [projects](/work), [blog](/blog) and [resume](/resume) to see what I've been shipping. Feel free to [shoot me an email](mailto:kumarsiddharthakain@gmail.com) if you'd like to chat!",
+    "Currently building product and backend infrastructure on [Orka](https://orkahq.vercel.app/) — an AI-powered financial operating system for freelancers and agencies on [Stellar](https://stellar.org/) ([Genesis-360](https://github.com/Genesis-360)). I also contribute to [Oreenza](https://oreenza.com/), shipping high-performance client websites for real businesses.\n I’ve built payment routers, zero-knowledge apps, real-time systems, and backend platforms — APIs, databases, and distributed systems end to end. Open-source contributor ([GSSoC 2024,2025 & 2026](https://gssoc.girlscript.org/)), build-in-public developer, and currently going deep on system design & blockchain development — check out my [projects](/work), [blog](/blog) and [resume](/resume) to see what I've been shipping. Feel free to [shoot me an email](mailto:kumarsiddharthakain@gmail.com) if you'd like to chat!",
   avatarUrl: "/me.jpg",
   avatarGifUrl: "",
   qrCodeUrl: "/qr-code.png",
@@ -196,19 +196,19 @@ export const DATA: Data = {
         "Sroban",
       ],
       location: "Remote",
-      title: "Software Developer - Stellar & Midnight Programs",
+      title: "Product Developer — Stellar & Midnight Builder Programs",
       logoUrl: "/images/logos/risein.png",
       start: "Jan 2026",
       end: "Present",
       description:
-        "Built and shipped multiple full-stack products including [Orka](https://orkahq.vercel.app/) (AI Financial OS with 100+ real users), [RemitFlow](https://rmtflow.vercel.app/), and [Wrangler](https://wrangler-midnight.vercel.app/). Owned end-to-end development — from backend architecture and APIs to frontend and product launch — during the [Stellar](https://stellar.org/) Journey to Mastery and [Midnight](https://midnight.network/) programs.",
+        "Built and launched full-stack products through the Stellar Journey to Mastery and Midnight programs, including Orka, RemitFlow and Wrangler. Owned end-to-end product development, covering backend architecture, API integration, frontend implementation and deployment. Developed blockchain-integrated applications using Stellar SDK, Soroban and Midnight technologies.",
     },
     {
-      company: "Contra",
-      href: "https://contra.com",
+      company: "Independent Freelance Developer",
+      href: "https://www.contra.com/freelancers/siddhartha-kunwar",
       badges: ["React", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
       location: "Remote",
-      title: "Freelance Developer",
+      title: "Independent Freelance Developer",
       logoUrl: "/images/logos/contra.png",
       start: "Apr 2023",
       end: "Present",

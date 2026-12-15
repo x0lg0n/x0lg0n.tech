@@ -21,6 +21,7 @@ export interface ResumeVariant {
   label: string;
   pdf: string;
   headline: string;
+  subheadline: string;
   summary: string;
   projects: ResumeProjectItem[];
   skills: ResumeSkillGroup[];
@@ -32,9 +33,10 @@ export const RESUME_VARIANTS: ResumeVariant[] = [
     id: "fullstack",
     label: "Full Stack",
     pdf: "/resume/Siddhartha-Resume-Full-Stack.pdf",
-    headline: "Full Stack / Backend Engineer — Software Developer",
+    headline: "Backend Software Engineer",
+    subheadline: "Node.js · TypeScript · NestJS · PostgreSQL · Distributed Systems",
     summary:
-      "Full Stack & Blockchain Engineer with experience building production NestJS microservices, Next.js applications, and cloud infrastructure. Shipped Orka (AI Financial OS) to 100+ real users and contributed to the Stellar ecosystem. Strong focus on clean backend architecture, API design, and shipping real products. Comfortable working remotely with international teams.",
+      "Backend Software Engineer with hands-on experience building NestJS microservices, GraphQL APIs, and scalable backend applications. Experienced in Node.js, TypeScript, PostgreSQL, Redis, and cloud-based systems through engineering internships, freelance development, and independent product development. Built and launched Orka, an AI-powered financial platform with 100+ users, featuring backend workflows for clients, contracts, milestones, and payments. Interested in building reliable, performant systems and solving complex backend engineering problems.",
     projects: [
       {
         slug: "orka",
@@ -66,13 +68,7 @@ export const RESUME_VARIANTS: ResumeVariant[] = [
       {
         slug: "3d-herbvision",
         title: "3D HerbVision",
-        stack: [
-          "YOLOv8",
-          "NeRF",
-          "Three.js",
-          "FastAPI",
-          "Computer Vision",
-        ],
+        stack: ["YOLOv8", "NeRF", "Three.js", "FastAPI", "Computer Vision"],
         date: "Sep 2025",
         bullets: [
           "Trained YOLOv8 on a custom dataset of 22 medicinal plant species, achieving 91.8% mAP@0.5 and 82.4% mAP@0.5:0.95.",
@@ -162,6 +158,7 @@ export const RESUME_VARIANTS: ResumeVariant[] = [
     label: "Backend (Blockchain)",
     pdf: "/resume/Siddhartha-Resume-Blockchain.pdf",
     headline: "Blockchain & Full Stack Engineer — Founding Engineer",
+    subheadline: "Stellar · Soroban · ZK Proofs · Midnight Network · Rust · TypeScript",
     summary:
       "Backend & Full Stack Engineer focused on Stellar and Midnight. Shipped production dApps including Orka (100+ users), RemitFlow, and Wrangler (ZK feedback). Experienced in Soroban, Zero-Knowledge Proofs, NestJS, and Next.js. Open to remote Founding Engineer, Blockchain Developer, and DevRel roles.",
     projects: [
@@ -201,7 +198,13 @@ export const RESUME_VARIANTS: ResumeVariant[] = [
       {
         slug: "remitflow",
         title: "RemitFlow",
-        stack: ["Next.js 16", "Stellar", "Soroban", "TypeScript", "Tailwind CSS"],
+        stack: [
+          "Next.js 16",
+          "Stellar",
+          "Soroban",
+          "TypeScript",
+          "Tailwind CSS",
+        ],
         date: "Feb 2026",
         bullets: [
           "Developed a decentralized payment routing platform on Stellar that aggregates real-time rates from multiple anchors and automatically selects the lowest-cost corridor.",
