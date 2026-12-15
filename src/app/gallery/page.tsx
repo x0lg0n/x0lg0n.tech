@@ -7,6 +7,9 @@ export const metadata = {
   title: "Gallery — Siddhartha",
   description:
     "Best captured moments from Siddhartha's travels and daily life.",
+  alternates: {
+    canonical: "/gallery",
+  },
 };
 
 export default function GalleryPage() {

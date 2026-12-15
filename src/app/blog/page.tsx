@@ -10,6 +10,9 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Thoughts on software development, life, and more.",
+  alternates: {
+    canonical: "/blog",
+  },
   openGraph: {
     title: "Blog",
     description: "Thoughts on software development, life, and more.",

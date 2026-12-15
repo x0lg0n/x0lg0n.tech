@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Sponsor",
   description:
     "Sponsor the work — five dollars, once, and your name and logo stay permanently across the site.",
+  alternates: {
+    canonical: "/sponsor",
+  },
 };
 
 export default function SponsorPage() {

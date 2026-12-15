@@ -5,6 +5,11 @@ import { OpenSourceJourney } from "@/components/section/contributions-section";
 
 export const metadata: Metadata = {
   title: "Open Source",
+  description:
+    "My full open source journey — every organization, repository, pull request and issue I've worked on.",
+  alternates: {
+    canonical: "/open-source",
+  },
 };
 
 export default function OpenSourcePage() {

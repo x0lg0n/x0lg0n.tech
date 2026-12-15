@@ -9,6 +9,9 @@ import { DATA } from "@/data/resume";
 export const metadata: Metadata = {
   title: "Resume",
   description: "Resume of Siddhartha Kunwar.",
+  alternates: {
+    canonical: "/resume",
+  },
 };
 
 export default function ResumePage() {

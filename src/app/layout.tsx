@@ -65,10 +65,14 @@ const jsonLd = [
   },
 ];
 
+// Non-branded discovery title: role + niches, per the SEO audit. The
+// template still appends the name to every subpage title.
+const SITE_TITLE = `${DATA.name} — Backend & Full-Stack Engineer | Stellar, APIs`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: SITE_TITLE,
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
@@ -84,7 +88,7 @@ export const metadata: Metadata = {
     DATA.name,
   ],
   openGraph: {
-    title: `${DATA.name}`,
+    title: SITE_TITLE,
     description: DATA.description,
     url: DATA.url,
     siteName: `${DATA.name}`,
@@ -103,7 +107,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: SITE_TITLE,
     card: "summary_large_image",
   },
 };

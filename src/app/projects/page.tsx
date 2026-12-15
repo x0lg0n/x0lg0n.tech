@@ -6,7 +6,11 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "A collection of projects by Siddhartha.",
+  description:
+    "Case studies by Siddhartha Kunwar — Stellar apps, payment rails, developer tools, and AI experiments, from architecture through production.",
+  alternates: {
+    canonical: "/projects",
+  },
 };
 
 export default function ProjectsPage() {

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 import AboutSection from "@/components/section/about-section";
 import BlogSection from "@/components/section/blog-section";
 import ContactSection from "@/components/section/contact-section";
@@ -16,6 +18,12 @@ import { TechStack01 } from "@/components/tech-stack-01";
 // Regenerate the homepage every 5 minutes so the Site Analytics section
 // (hits.sh / OpenPanel) and the latest blog list stay fresh in production.
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Page() {
   return (

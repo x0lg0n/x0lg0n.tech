@@ -6,6 +6,11 @@ import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {
   title: "Work Experience",
+  description:
+    "Work experience of Siddhartha Kunwar — backend and full-stack roles building APIs, payment infrastructure, and production systems for real users.",
+  alternates: {
+    canonical: "/work",
+  },
 };
 
 export default function WorkPage() {
