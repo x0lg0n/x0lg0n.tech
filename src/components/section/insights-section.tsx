@@ -1,15 +1,6 @@
-import Grid from "@/components/charts/grid";
-import LineChart, { Line } from "@/components/charts/line-chart";
-import { ChartTooltip } from "@/components/charts/tooltip";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import {
-  Metric,
-  MetricChange,
-  MetricLabel,
-  MetricValue,
-} from "@/components/metric";
+import { Metrics01 } from "@/components/metrics-01";
 import { getSiteStats } from "@/lib/stats";
-import { cn } from "@/lib/utils";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -19,63 +10,20 @@ function formatDay(isoDate: string): string {
   return month && day ? `${day}.${month}` : isoDate;
 }
 
-interface MetricEntry {
-  label: string;
-  value: string;
-  change: number | null;
-}
-
 /**
- * Public site analytics — the @ncdai/metrics-01 look wired to real data:
- * all-time hits (hits.sh) always, plus OpenPanel visitors/sessions/views and
- * the live count once API credentials are configured. Renders nothing when
- * no source answers, so a dead counter never breaks the homepage.
+ * Public site analytics — the @ncdai/metrics-01 block wired to real OpenPanel
+ * data. Every figure is read from OpenPanel's cloud, never stored in the
+ * build, so a redeploy never resets the numbers.
+ *
+ * Renders nothing when OpenPanel isn't configured or fails, so a dead
+ * third party can't break the homepage.
  */
 export default async function InsightsSection() {
-  const { views, live, insights } = await getSiteStats();
+  const { live, insights } = await getSiteStats();
 
-  if (views === null && insights === null) return null;
+  if (!insights) return null;
 
-  const metrics: MetricEntry[] = [];
-  if (views !== null) {
-    metrics.push({
-      label: "Total visits",
-      value: views.toLocaleString("en-US"),
-      change: null,
-    });
-  }
-  if (insights) {
-    metrics.push(
-      {
-        label: "Visitors",
-        value: insights.summary.uniqueVisitors.toLocaleString("en-US"),
-        change: insights.changes.uniqueVisitors,
-      },
-      {
-        label: "Sessions",
-        value: insights.summary.totalSessions.toLocaleString("en-US"),
-        change: insights.changes.totalSessions,
-      },
-      {
-        label: "Views",
-        value: insights.summary.totalScreenViews.toLocaleString("en-US"),
-        change: insights.changes.totalScreenViews,
-      },
-    );
-  }
-
-  const gridClass =
-    metrics.length <= 1
-      ? "grid-cols-1"
-      : metrics.length === 2
-        ? "grid-cols-2"
-        : metrics.length === 3
-          ? "grid-cols-2 md:grid-cols-3"
-          : "grid-cols-2 md:grid-cols-4";
-
-  const rangeLabel = insights
-    ? `${formatDay(insights.startDate)} – ${formatDay(insights.endDate)}`
-    : "all time";
+  const rangeLabel = `${formatDay(insights.startDate)} – ${formatDay(insights.endDate)}`;
 
   return (
     <section id="insights">
@@ -124,86 +72,7 @@ export default async function InsightsSection() {
               )}
             </div>
 
-            <div className="relative">
-              <div
-                className={cn(
-                  "pointer-events-none absolute inset-0 -z-1",
-                  gridClass,
-                )}
-                aria-hidden
-              >
-                {metrics.slice(0, -1).map((metric, index) => (
-                  <div
-                    key={metric.label}
-                    className={cn(
-                      "border-r border-line",
-                      index > 0 && "max-md:hidden",
-                    )}
-                  />
-                ))}
-              </div>
-
-              <dl className={cn("grid", gridClass)}>
-                {metrics.map((metric) => (
-                  <Metric key={metric.label}>
-                    <MetricLabel>
-                      {metric.label}
-                      <MetricChange value={metric.change} />
-                    </MetricLabel>
-                    <MetricValue>{metric.value}</MetricValue>
-                  </Metric>
-                ))}
-              </dl>
-            </div>
-
-            {insights && insights.series.length > 0 ? (
-              <div className="border-t border-border px-4 pt-3 pb-2">
-                <div className="flex items-center gap-4 pb-1 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
-                    <span
-                      className="size-2 rounded-full"
-                      style={{
-                        backgroundColor: "var(--chart-line-primary)",
-                      }}
-                      aria-hidden
-                    />
-                    Visitors
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <span
-                      className="size-2 rounded-full"
-                      style={{
-                        backgroundColor: "var(--chart-line-secondary)",
-                      }}
-                      aria-hidden
-                    />
-                    Sessions
-                  </span>
-                </div>
-                <LineChart
-                  className="md:aspect-3/1!"
-                  data={insights.series}
-                  margin={{ top: 16, right: 32, bottom: 40, left: 32 }}
-                >
-                  <Grid horizontal />
-                  <Line
-                    dataKey="totalSessions"
-                    stroke="var(--chart-line-secondary)"
-                    strokeWidth={2}
-                  />
-                  <Line
-                    dataKey="uniqueVisitors"
-                    stroke="var(--chart-line-primary)"
-                    strokeWidth={2}
-                  />
-                  <ChartTooltip />
-                </LineChart>
-              </div>
-            ) : (
-              <div className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
-                All-time hits since this site launched.
-              </div>
-            )}
+            <Metrics01 data={insights} />
           </div>
         </BlurFade>
       </div>

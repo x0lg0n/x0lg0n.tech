@@ -144,7 +144,7 @@ export default function RootLayout({
         )}
       >
         <OpenPanelComponent
-          clientId="97a8fab4-e393-4bba-894d-750286c8d851"
+          clientId="549c1424-76c5-4fef-9104-fac4e4997bfe"
           trackScreenViews={true}
           trackOutgoingLinks={true}
           trackAttributes={true}
