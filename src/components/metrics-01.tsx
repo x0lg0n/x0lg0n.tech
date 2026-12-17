@@ -100,7 +100,7 @@ export function Metrics01({ data }: { data: InsightsData }) {
 
   return (
     <>
-      <div className="relative">
+      <div className="relative border-t border-border">
         <div
           className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-2 md:grid-cols-4"
           aria-hidden
