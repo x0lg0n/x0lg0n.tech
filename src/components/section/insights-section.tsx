@@ -1,21 +1,16 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { Metrics01 } from "@/components/metrics-01";
+import { formatDay, Metrics01 } from "@/components/metrics-01";
 import { getSiteStats } from "@/lib/stats";
 
 const BLUR_FADE_DELAY = 0.04;
 
-/** `YYYY-MM-DD` → `dd.MM` without Date parsing (avoids timezone drift). */
-function formatDay(isoDate: string): string {
-  const [, month, day] = isoDate.split("-");
-  return month && day ? `${day}.${month}` : isoDate;
-}
-
 /**
- * Public site analytics — the @ncdai/metrics-01 block wired to real OpenPanel
- * data. Every figure is read from OpenPanel's cloud, never stored in the
- * build, so a redeploy never resets the numbers.
+ * Public site analytics — the @ncdai/metrics-01 block wired to real traffic
+ * from Vercel Web Analytics, falling back to OpenPanel when no Vercel token
+ * is configured. Every figure is read from a provider's cloud, never stored
+ * in the build, so a redeploy never resets the numbers.
  *
- * Renders nothing when OpenPanel isn't configured or fails, so a dead
+ * Renders nothing when neither source is configured or both fail, so a dead
  * third party can't break the homepage.
  */
 export default async function InsightsSection() {
@@ -56,14 +51,14 @@ export default async function InsightsSection() {
             <div className="flex items-center justify-between gap-3 px-4 py-3">
               <h3 className="font-heading text-base font-medium tracking-tight">
                 Insights
-                <sup className="top-[-0.75em] ml-1 text-xs font-medium tracking-normal text-muted-foreground">
-                  ({rangeLabel})
-                </sup>
+                <span className="ml-2 align-middle rounded-full border border-border px-2 py-0.5 text-xs font-normal text-muted-foreground">
+                  {rangeLabel}
+                </span>
               </h3>
               {live !== null && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
                   <span
-                    className="size-1.5 rounded-full bg-green-500 animate-pulse"
+                    className="size-1.5 rounded-full bg-link animate-pulse"
                     aria-hidden
                   />
                   {live.toLocaleString("en-US")}{" "}
