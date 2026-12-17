@@ -13,10 +13,10 @@ import ProjectsSection from "@/components/section/projects-section";
 import SkillsSection from "@/components/section/skills-section";
 import SocialSection from "@/components/section/social-section";
 import SponsorsSection from "@/components/section/sponsors-section";
-import { TechStack01 } from "@/components/tech-stack-01";
 
 // Regenerate the homepage every 5 minutes so the Site Analytics section
-// (hits.sh / OpenPanel) and the latest blog list stay fresh in production.
+// (Vercel Web Analytics / OpenPanel) and the latest blog list stay fresh in
+// production.
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -34,7 +34,6 @@ export default function Page() {
       <ExperienceSection limit={3} />
       <EducationSection />
       <SkillsSection />
-      <TechStack01 />
       <ProjectsSection limit={4} />
       <ContributionsSection />
       <InsightsSection />
