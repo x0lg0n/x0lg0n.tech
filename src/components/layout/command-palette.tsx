@@ -28,7 +28,7 @@ import {
   THEME_LABELS,
   usePalette,
 } from "@/components/theme/palette-provider";
-import { NAV_LINKS } from "@/components/theme/palette-sidebar";
+import { NAV_LINKS } from "@/data/nav";
 import { posts } from "@/data/posts";
 import { DATA } from "@/data/resume";
 import type { Theme } from "@/components/theme/palette-provider";

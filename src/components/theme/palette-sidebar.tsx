@@ -11,21 +11,11 @@ import {
   THEME_SWATCHES,
   usePalette,
 } from "@/components/theme/palette-provider";
+import { NAV_LINKS } from "@/data/nav";
 import { cn } from "@/lib/utils";
 
 const BASE_THEMES = ["light", "dark"] as const;
 const CTP_THEMES = ["latte", "frappe", "macchiato", "mocha"] as const;
-
-export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Work", href: "/work" },
-  { label: "Projects", href: "/projects" },
-  { label: "Open Source", href: "/open-source" },
-  { label: "Blog", href: "/blog" },
-  { label: "Resume", href: "/resume" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Sponsor", href: "/sponsor" },
-];
 
 export default function PaletteSidebar() {
   const {

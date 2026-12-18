@@ -56,8 +56,43 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `OPENPANEL_PROJECT_ID`   | Optional as a set        | OpenPanel project ID used by server-side analytics queries. |
 | `OPENPANEL_CLIENT_ID`    | Optional as a set        | OpenPanel read/root API client ID; set this with the project ID and secret. |
 | `OPENPANEL_CLIENT_SECRET` | Optional as a set       | OpenPanel read/root API client secret. |
+| `SUPABASE_URL`           | Optional                | Supabase project URL. Enables the durable **all-time** counter behind the footer's views figure. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Optional             | Supabase service-role key — server-side only, never exposed to the client. Set together with `SUPABASE_URL`. |
 
 The site runs with zero environment variables — with none set, the Site Analytics block simply stays hidden. The source chain in `src/lib/stats.ts` is **Vercel Web Analytics first, OpenPanel second**: set `VERCEL_ACCESS_TOKEN` alone for Vercel, or all three `OPENPANEL_*` variables together for the fallback (partial OpenPanel configuration is ignored). The browser-side OpenPanel client ID remains configured in `src/app/layout.tsx`.
+
+#### All-time views (footer counter)
+
+Vercel Web Analytics only keeps a **1-month** reporting window on Hobby (12 months on Pro — [pricing](https://vercel.com/docs/analytics/limits-and-pricing)), so an all-time total cannot be read back from the analytics API; it has to be accumulated somewhere durable. `/api/views` bumps a Supabase row per day and returns the running total, and the footer labels it `all-time`. Without Supabase it falls back to the 30-day analytics window and labels the figure `30d` — real data either way, never a fake number.
+
+Run this once in the Supabase SQL editor to create the store:
+
+```sql
+create table if not exists public.site_views (
+  day date primary key default now()::date,
+  views bigint not null default 1
+);
+
+-- Bumps today's row and returns the all-time total in one round trip.
+create or replace function public.record_site_view()
+returns bigint
+language plpgsql
+as $$
+declare
+  total bigint;
+begin
+  insert into public.site_views (day, views)
+  values (now()::date, 1)
+  on conflict (day) do update set views = site_views.views + 1;
+
+  select coalesce(sum(views), 0) into total from public.site_views;
+  return total;
+end;
+$$;
+
+-- Service-role key bypasses RLS; this denies anon/public access explicitly.
+alter table public.site_views enable row level security;
+```
 
 ### Production Build
 

@@ -67,16 +67,23 @@ export default function LatestCommit() {
 
   if (!commit) return null;
 
+  // The separator lives here (not in the footer) so it disappears along with
+  // the commit — otherwise a failed/rate-limited fetch leaves a dangling "·".
   return (
-    <a
-      href={commit.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-muted-foreground flex items-center gap-x-1.5 transition-colors hover:text-link"
-      title={`Latest commit: ${commit.repo}`}
-    >
-      <GitCommitHorizontal size={16} strokeWidth={1.5} className="flex-shrink-0" />
-      <span className="font-mono text-xs">{commit.sha}</span>
-    </a>
+    <>
+      <span className="text-border" aria-hidden>
+        ·
+      </span>
+      <a
+        href={commit.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-muted-foreground flex items-center gap-x-1.5 transition-colors hover:text-link"
+        title={`Latest commit: ${commit.repo}`}
+      >
+        <GitCommitHorizontal size={16} strokeWidth={1.5} className="flex-shrink-0" />
+        <span className="font-mono text-xs">{commit.sha}</span>
+      </a>
+    </>
   );
 }

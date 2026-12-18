@@ -66,6 +66,9 @@ function extractImage(item: string): string {
   return encodedImg?.[1] ?? "";
 }
 
+/** How long a single feed may take before it is treated as unavailable. */
+const FEED_TIMEOUT_MS = 5_000;
+
 function feedUrl(source: FeedSource): string {
   switch (source.id) {
     case "medium":
@@ -136,6 +139,9 @@ export async function getExternalPosts(): Promise<ExternalPost[]> {
     enabled.map(async (source): Promise<ExternalPost[]> => {
       const response = await fetch(feedUrl(source), {
         next: { revalidate: 3600 },
+        // Feeds are awaited by every page (the footer lists the latest posts),
+        // so one hanging host must not stall the whole render.
+        signal: AbortSignal.timeout(FEED_TIMEOUT_MS),
       });
       if (!response.ok) return [];
       const xml = await response.text();
