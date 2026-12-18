@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Star } from "lucide-react";
-import MarkdownContent from "@/components/markdown-content";
-import { PageHeader } from "@/components/page-header";
-import { ProjectLikeButton } from "@/components/project-like-button";
-import { Tag } from "@/components/tag";
+import MarkdownContent from "@/components/blog/markdown-content";
+import { PageHeader } from "@/components/blog/page-header";
+import { ProjectLikeButton } from "@/components/projects/project-like-button";
+import { Tag } from "@/components/ui/tag";
 import { DATA } from "@/data/resume";
 import { getProject, projects } from "@/data/projects";
 

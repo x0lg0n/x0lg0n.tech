@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { PageHeader } from "@/components/page-header";
-import { ResumeVariantSwitcher } from "@/components/resume-variant-switcher";
-import { Tag } from "@/components/tag";
+import { PageHeader } from "@/components/blog/page-header";
+import { ResumeVariantSwitcher } from "@/components/resume/resume-variant-switcher";
+import { Tag } from "@/components/ui/tag";
 import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {

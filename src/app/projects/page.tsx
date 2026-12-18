@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/page-header";
-import { ProjectCard } from "@/components/project-card";
+import { PageHeader } from "@/components/blog/page-header";
+import { ProjectCard } from "@/components/projects/project-card";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {

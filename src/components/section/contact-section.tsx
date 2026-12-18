@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ArrowRight, Mail, MessageSquare, User } from "lucide-react";
 
-import Meeting from "@/components/meeting";
+import Meeting from "@/components/contact/meeting";
 import {
   Tooltip,
   TooltipContent,

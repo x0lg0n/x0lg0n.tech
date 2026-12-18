@@ -1,6 +1,6 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { PageHeader } from "@/components/page-header";
-import { Tag } from "@/components/tag";
+import { PageHeader } from "@/components/blog/page-header";
+import { Tag } from "@/components/ui/tag";
 import { posts, readingTime } from "@/data/posts";
 import { getExternalPosts } from "@/lib/feeds";
 import { ArrowUpRight, ChevronRight, Tags } from "lucide-react";

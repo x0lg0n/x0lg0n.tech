@@ -1,5 +1,5 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { Tag } from "@/components/tag";
+import { Tag } from "@/components/ui/tag";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";

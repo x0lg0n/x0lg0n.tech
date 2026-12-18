@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/blog/page-header";
 import ExperienceSection from "@/components/section/experience-section";
-import { TechStack01 } from "@/components/tech-stack-01";
+import { TechStack01 } from "@/components/skills/tech-stack-01";
 import { DATA } from "@/data/resume";
 
 export const metadata: Metadata = {

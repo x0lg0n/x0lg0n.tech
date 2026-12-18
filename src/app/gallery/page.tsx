@@ -1,5 +1,5 @@
-import { PageHeader } from "@/components/page-header";
-import GalleryGrid from "@/components/gallery-grid";
+import { PageHeader } from "@/components/blog/page-header";
+import GalleryGrid from "@/components/gallery/gallery-grid";
 import { DATA } from "@/data/resume";
 import { galleryItems } from "@/data/gallery";
 

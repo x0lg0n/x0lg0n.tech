@@ -1,7 +1,7 @@
 "use client";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectCard } from "@/components/projects/project-card";
 import { projects, type Project } from "@/data/projects";
 import { useProjectLikes } from "@/hooks/use-project-likes";
 import { useMemo } from "react";

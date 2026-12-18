@@ -1,7 +1,7 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { PageHeader } from "@/components/page-header";
-import { PostNav } from "@/components/post-nav";
-import { Tag } from "@/components/tag";
+import { PageHeader } from "@/components/blog/page-header";
+import { PostNav } from "@/components/blog/post-nav";
+import { Tag } from "@/components/ui/tag";
 import { DATA } from "@/data/resume";
 import { getExternalPosts } from "@/lib/feeds";
 import { getPostNav } from "@/lib/post-nav";

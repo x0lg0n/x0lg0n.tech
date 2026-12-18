@@ -1,4 +1,4 @@
-import { Icons, type IconProps } from "@/components/icons";
+import { Icons, type IconProps } from "@/components/ui/icons";
 import {
   HomeIcon,
   NotebookIcon,

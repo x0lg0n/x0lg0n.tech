@@ -1,4 +1,4 @@
-import { Icons, type IconProps } from "@/components/icons";
+import { Icons, type IconProps } from "@/components/ui/icons";
 
 export type ProjectIcon = (props: IconProps) => React.ReactNode;
 

@@ -48,12 +48,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 | Variable                 | Required                | Description |
 | ------------------------ | ----------------------- | ----------- |
+| `VERCEL_ACCESS_TOKEN`    | Optional (primary)      | Personal access token (<https://vercel.com/account/tokens>) with the **Web Analytics** scope. Enables the primary analytics source, Vercel Web Analytics — read-only, no scopes needed. |
+| `VERCEL_PROJECT_ID`      | Optional                | Vercel project id; falls back to `VERCEL_PROJECT_NAME`. |
+| `VERCEL_PROJECT_NAME`    | Optional                | Vercel project slug (e.g. `x0lg0n-tech`) when you prefer a name over an id. |
+| `VERCEL_TEAM_ID`         | Optional                | Team/slug id if the project belongs to a team. |
 | `GITHUB_TOKEN`           | Optional (recommended)  | GitHub token for the `/api/contributions` route — avoids API rate limits and enables authenticated contribution searches. Public data only; **no scopes needed**: <https://github.com/settings/tokens> |
 | `OPENPANEL_PROJECT_ID`   | Optional as a set        | OpenPanel project ID used by server-side analytics queries. |
 | `OPENPANEL_CLIENT_ID`    | Optional as a set        | OpenPanel read/root API client ID; set this with the project ID and secret. |
 | `OPENPANEL_CLIENT_SECRET` | Optional as a set       | OpenPanel read/root API client secret. |
 
-The site runs with zero environment variables. Set `GITHUB_TOKEN` on its own, or set all three `OPENPANEL_*` variables together; partial OpenPanel configuration is ignored by `src/lib/stats.ts`. The browser-side OpenPanel client ID remains configured in `src/app/layout.tsx`.
+The site runs with zero environment variables — with none set, the Site Analytics block simply stays hidden. The source chain in `src/lib/stats.ts` is **Vercel Web Analytics first, OpenPanel second**: set `VERCEL_ACCESS_TOKEN` alone for Vercel, or all three `OPENPANEL_*` variables together for the fallback (partial OpenPanel configuration is ignored). The browser-side OpenPanel client ID remains configured in `src/app/layout.tsx`.
 
 ### Production Build
 
@@ -73,10 +77,21 @@ src/
 │   ├── resume/             #   printable resume view
 │   ├── rss.xml/ sitemap.ts #   generated feed + sitemap
 │   └── api/                #   contributions, views, tweet-video endpoints
-├── components/
-│   ├── section/            # one component per homepage section
-│   ├── magicui/            # animation primitives (BlurFade, etc.)
-│   └── ui/                 # shared UI primitives
+├── components/             # one folder per feature — no loose files at the root
+│   ├── section/            #   page sections (homepage, work, resume…)
+│   ├── layout/             #   app shell: navbar, footer, command palette, scroll
+│   ├── theme/              #   palette provider/sidebar + light/dark toggle
+│   ├── blog/               #   post card, page header, markdown + code block
+│   ├── projects/           #   project card + like button
+│   ├── resume/             #   variant switcher, work experience, avatar
+│   ├── skills/             #   logo marquee + tech-stack grid
+│   ├── metrics/            #   Site Analytics block
+│   ├── contact/            #   meeting embed + social links
+│   ├── gallery/            #   gallery grid
+│   ├── contributions/      #   GitHub commits card
+│   ├── ui/                 #   shared primitives (tag, kbd, icons, shadcn bits)
+│   ├── charts/             #   chart toolkit used by metrics/
+│   └── magicui/            #   animation primitives (BlurFade, etc.)
 ├── data/                   # ALL site content — edit these, not the components
 │   ├── resume.tsx          #   profile, nav, skills, socials, work & education
 │   ├── resume-variants.ts  #   resume variants (headline, summary, projects)

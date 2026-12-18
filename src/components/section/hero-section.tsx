@@ -1,6 +1,6 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { LiveClock } from "@/components/live-clock";
-import { ProfileAvatar } from "@/components/profile-avatar";
+import { LiveClock } from "@/components/ui/live-clock";
+import { ProfileAvatar } from "@/components/resume/profile-avatar";
 import {
   Tooltip,
   TooltipContent,

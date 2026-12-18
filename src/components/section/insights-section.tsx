@@ -1,5 +1,5 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { formatDay, Metrics01 } from "@/components/metrics-01";
+import { formatDay, Metrics01 } from "@/components/metrics/metrics-01";
 import { getSiteStats } from "@/lib/stats";
 
 const BLUR_FADE_DELAY = 0.04;

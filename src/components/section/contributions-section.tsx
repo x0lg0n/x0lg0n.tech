@@ -12,11 +12,11 @@ import {
 import ReactMarkdown from "react-markdown";
 
 import type { ContributionItem } from "@/app/api/contributions/route";
-import { CommitsCard } from "@/components/commits-card";
-import { type Theme, usePalette } from "@/components/palette-provider";
-import { ACCENTS } from "@/components/palette-provider";
+import { CommitsCard } from "@/components/contributions/commits-card";
+import { type Theme, usePalette } from "@/components/theme/palette-provider";
+import { ACCENTS } from "@/components/theme/palette-provider";
 import { DATA } from "@/data/resume";
-import { Tag } from "@/components/tag";
+import { Tag } from "@/components/ui/tag";
 import { cn } from "@/lib/utils";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
@@ -26,8 +26,8 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
-import type { ChevronsUpDownIconHandle } from "@/components/chevrons-up-down-icon";
-import { ChevronsUpDownIcon } from "@/components/chevrons-up-down-icon";
+import type { ChevronsUpDownIconHandle } from "@/components/ui/chevrons-up-down-icon";
+import { ChevronsUpDownIcon } from "@/components/ui/chevrons-up-down-icon";
 import {
   GitHubCalendar,
   type ContributionDay,

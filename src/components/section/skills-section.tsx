@@ -3,7 +3,7 @@
 import { Icon } from "@iconify/react";
 
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { LogosSwap } from "@/components/logos-swap";
+import { LogosSwap } from "@/components/skills/logos-swap";
 import { DATA } from "@/data/resume";
 import { darkIconClass } from "@/lib/iconify";
 

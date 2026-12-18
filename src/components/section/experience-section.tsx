@@ -4,8 +4,8 @@ import { CodeXmlIcon, ShieldCheckIcon } from "lucide-react";
 
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
-import type { ExperienceItemType } from "@/components/work-experience";
-import { WorkExperience } from "@/components/work-experience";
+import type { ExperienceItemType } from "@/components/resume/work-experience";
+import { WorkExperience } from "@/components/resume/work-experience";
 import { DATA } from "@/data/resume";
 
 const BLUR_FADE_DELAY = 0.04;

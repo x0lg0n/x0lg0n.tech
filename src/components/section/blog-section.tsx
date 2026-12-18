@@ -1,5 +1,5 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { BlogPostCard } from "@/components/blog-post-card";
+import { BlogPostCard } from "@/components/blog/blog-post-card";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { posts } from "@/data/posts";
 import { getExternalPosts } from "@/lib/feeds";

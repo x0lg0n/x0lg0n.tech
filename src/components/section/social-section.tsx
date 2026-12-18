@@ -3,7 +3,7 @@
 import { ClientTweetCard } from "@/components/ui/client-tweet-card";
 import { TweetSkeleton } from "@/components/ui/tweet-card";
 import { BlurFade } from "@/components/magicui/blur-fade";
-import { SocialLinks01 } from "@/components/social-links-01";
+import { SocialLinks01 } from "@/components/contact/social-links-01";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "@/components/blog/page-header";
 import {
   HowItWorksSection,
   SeatBenefitsSection,
