@@ -4,19 +4,44 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 /**
- * Newsletter sign-up — showcase only for now.
+ * Newsletter sign-up, wired to Beehiiv through `BEEHIIV_EMBED_URL` (read
+ * server-side in the footer and passed down as a plain prop).
  *
- * No mailing-list provider is wired up yet, so submitting says so rather than
- * faking a successful subscription. To make it real, POST the address to your
- * provider inside the submit handler and switch `state` to `"subscribed"`.
+ * - URL configured → submitting opens that URL with the address appended as
+ *   `?email=`, so visitors land on your Beehiiv form/page already carrying
+ *   their address.
+ * - No URL → the form stays a showcase and says so rather than faking a
+ *   successful subscription.
  */
 type FormState = "idle" | "launching";
 
-export default function NewsletterForm() {
+interface NewsletterFormProps {
+  embedUrl?: string | null;
+}
+
+export default function NewsletterForm({ embedUrl = null }: NewsletterFormProps) {
   const [state, setState] = useState<FormState>("idle");
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const email = new FormData(event.currentTarget).get("email");
+
+    if (embedUrl) {
+      const separator = embedUrl.includes("?") ? "&" : "?";
+      const target = `${embedUrl}${separator}email=${encodeURIComponent(
+        String(email ?? ""),
+      )}`;
+      try {
+        // External destination by contract (Beehiiv) — the Next.js router
+        // cannot navigate off-origin, so this is not an internal redirect.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+        window.location.assign(target);
+        return;
+      } catch {
+        // Malformed URL — fall through to the showcase notice.
+      }
+    }
+
     setState("launching");
   }
 
