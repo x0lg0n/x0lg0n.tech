@@ -8,8 +8,10 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * receives everyone else's state back. No cookies, no PII, no database
  * reads — presence lives entirely in Realtime's in-memory fan-out.
  *
- * Requires NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPABASE_ANON_KEY;
- * without them the facepile renders nothing.
+ * Requires NEXT_PUBLIC_SUPABASE_URL + a key (NEXT_PUBLIC_SUPABASE_ANON_KEY
+ * or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY — Supabase's dashboard now
+ * labels the anon key "publishable"); without them the facepile renders
+ * nothing.
  */
 
 /** What other visitors can see about you. */
@@ -35,7 +37,11 @@ let client: SupabaseClient | null | undefined;
 export function getSupabase(): SupabaseClient | null {
   if (client !== undefined) return client;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Supabase's dashboard renamed the anon key "publishable key", so
+  // accept either env var name — users paste whichever they copied.
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   client =
     url && key
       ? createClient(url, key, {
