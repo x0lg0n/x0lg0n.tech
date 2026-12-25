@@ -6,7 +6,6 @@ import {
   Heart,
   Images,
   Layers,
-  MapPin,
   PenLine,
   type LucideIcon,
 } from "lucide-react";
