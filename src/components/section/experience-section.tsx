@@ -4,6 +4,7 @@ import { CodeXmlIcon, ShieldCheckIcon } from "lucide-react";
 
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { SectionHeader } from "@/components/ui/section-header";
 import type { ExperienceItemType } from "@/components/resume/work-experience";
 import { WorkExperience } from "@/components/resume/work-experience";
 import { DATA } from "@/data/resume";
@@ -98,10 +99,13 @@ function toExperience(work: WorkEntry, index: number): ExperienceItemType {
 export default function ExperienceSection({
   limit,
   showViewMore = true,
+  showHeader = true,
 }: {
   limit?: number;
   /** Hidden on the /work page, where the button would link to itself. */
   showViewMore?: boolean;
+  /** Hidden on the /work page, which has its own PageHeader. */
+  showHeader?: boolean;
 }) {
   const entries = limit ? DATA.work.slice(0, limit) : DATA.work;
   const experiences = entries.map(toExperience);
@@ -109,9 +113,14 @@ export default function ExperienceSection({
   return (
     <section id="work">
       <div className="flex min-h-0 flex-col gap-y-6">
-        <BlurFade delay={BLUR_FADE_DELAY * 6}>
-          <h2 className="font-heading text-xl font-bold">Work Experience</h2>
-        </BlurFade>
+        {showHeader && (
+          <SectionHeader
+            label="My Experience"
+            title="Work Experience"
+            description="Roles across product, backend and security — expand any entry to see what I shipped."
+            delay={BLUR_FADE_DELAY * 6}
+          />
+        )}
         <BlurFade delay={BLUR_FADE_DELAY * 7}>
           {/* Borderless like the old work page: entries are separated by
               hairline dividers, no outer box. */}

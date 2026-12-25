@@ -1,5 +1,6 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { Tag } from "@/components/ui/tag";
+import { SectionHeader } from "@/components/ui/section-header";
 import { DATA } from "@/data/resume";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import Link from "next/link";
@@ -10,9 +11,12 @@ export default function EducationSection() {
   return (
     <section id="education">
       <div className="flex min-h-0 flex-col gap-y-6">
-        <BlurFade delay={BLUR_FADE_DELAY * 8}>
-          <h2 className="font-heading text-xl font-bold">Education</h2>
-        </BlurFade>
+        <SectionHeader
+          label="My Education"
+          title="Where I Studied"
+          description="Degrees, programs and coursework — the foundations behind what I build."
+          delay={BLUR_FADE_DELAY * 8}
+        />
         {/* Same hairline separators as the work section: divide-y between
             entries, py-4 per entry keeps the original 32px rhythm. */}
         <div className="flex flex-col divide-y divide-border">

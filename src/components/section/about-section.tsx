@@ -1,7 +1,7 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { ABOUT_INTRO, HIGHLIGHTS, type Highlight } from "@/data/about";
 import { DATA } from "@/data/resume";
-import { ArrowUpRightIcon, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
@@ -61,12 +61,10 @@ function Bullet({ item }: { item: Highlight }) {
           className="group text-base font-medium leading-relaxed text-foreground underline decoration-dotted decoration-foreground/30 underline-offset-4 transition-colors hover:text-link hover:decoration-link"
         >
           {renderText(item.text)}
-          <span
+          <ArrowUpRight
             aria-hidden
-            className="ml-0.5 inline-block text-sm opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
-          >
-            ↗
-          </span>
+            className="ml-0.5 inline-block size-4 align-middle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
         </a>
       </li>
     );
@@ -131,7 +129,7 @@ export default function AboutSection() {
                   <span className="flex-1 text-sm font-medium text-foreground">
                     {name}
                   </span>
-                  <ArrowUpRightIcon
+                  <ArrowUpRight
                     aria-hidden
                     className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />

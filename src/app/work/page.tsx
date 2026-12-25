@@ -23,7 +23,7 @@ export default function WorkPage() {
         count={DATA.work.length}
         description="Places where I've shipped code and grown as an engineer."
       />
-      <ExperienceSection showViewMore={false} />
+      <ExperienceSection showViewMore={false} showHeader={false} />
       <TechStack01 />
     </main>
   );
