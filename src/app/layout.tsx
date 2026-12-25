@@ -152,6 +152,13 @@ export default function RootLayout({
         <PaletteProvider>
           <TooltipProvider delay={0}>
             <ScrollProgress />
+            {/*
+              Dot-grid texture: full strength at the document top and fading
+              out downward — mirrored at the very bottom, fading upward.
+              Both anchor to the relative <body>, so they hug the document
+              edges regardless of content height. The content wrapper's
+              z-10 keeps the footer opaque above the lower band.
+            */}
             <div className="absolute inset-0 top-0 left-0 right-0 h-45 overflow-hidden z-0">
               <FlickeringGrid
                 className="h-full w-full"
@@ -161,6 +168,18 @@ export default function RootLayout({
                   maskImage: "linear-gradient(to bottom, black, transparent)",
                   WebkitMaskImage:
                     "linear-gradient(to bottom, black, transparent)",
+                }}
+              />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 h-45 overflow-hidden z-0">
+              <FlickeringGrid
+                className="h-full w-full"
+                squareSize={2}
+                gridGap={2}
+                style={{
+                  maskImage: "linear-gradient(to top, black, transparent)",
+                  WebkitMaskImage:
+                    "linear-gradient(to top, black, transparent)",
                 }}
               />
             </div>

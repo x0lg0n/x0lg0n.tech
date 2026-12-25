@@ -170,12 +170,6 @@ export default function Footer() {
                 <NewsletterForm embedUrl={beehiivUrl} />
               </div>
             </div>
-            <div className="border-t border-border px-6 py-5 md:px-10">
-              <span className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-                <MapPin size={12} strokeWidth={1.5} aria-hidden />
-                Made in India
-              </span>
-            </div>
           </div>
 
           {substackUrl && (
