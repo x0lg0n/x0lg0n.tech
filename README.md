@@ -58,6 +58,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `OPENPANEL_CLIENT_SECRET` | Optional as a set       | OpenPanel read/root API client secret. |
 | `SUPABASE_URL`           | Optional                | Supabase project URL. Enables the durable **all-time** counter behind the footer's views figure. |
 | `SUPABASE_SERVICE_ROLE_KEY` | Optional             | Supabase service-role key — server-side only, never exposed to the client. Set together with `SUPABASE_URL`. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Optional              | Same Supabase project URL, exposed to the browser for **Realtime Presence**. Powers the live visitor facepile. |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Optional         | Supabase anon/public key — safe for the client. Set together with `NEXT_PUBLIC_SUPABASE_URL`; without both the facepile stays hidden. |
 | `BEEHIIV_EMBED_URL`      | Optional                | Beehiiv publication/form URL for the footer's email form — submitting opens it with `?email=` appended. Without it the form shows a "launching soon" notice. |
 
 The site runs with zero environment variables — with none set, the Site Analytics block simply stays hidden. The source chain in `src/lib/stats.ts` is **Vercel Web Analytics first, OpenPanel second**: set `VERCEL_ACCESS_TOKEN` alone for Vercel, or all three `OPENPANEL_*` variables together for the fallback (partial OpenPanel configuration is ignored). The browser-side OpenPanel client ID remains configured in `src/app/layout.tsx`.
@@ -94,6 +96,10 @@ $$;
 -- Service-role key bypasses RLS; this denies anon/public access explicitly.
 alter table public.site_views enable row level security;
 ```
+
+#### Live visitor facepile (top-right corner)
+
+The fixed facepile in the top-right shows identicons for everyone currently on the site; hovering one reveals that visitor's OS, browser, coarse location (`from Singapore`), the page they're viewing, and when they were last active. It runs on **Supabase Realtime Presence** — no tables, no writes: each open tab tracks an anonymous state (random per-tab id, no cookies, no PII) on a public channel and receives everyone else's state back. Copy the project's **Project URL** and **anon/public key** into `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`; with them unset the widget renders nothing. Location comes from Vercel's `x-vercel-ip-country` / `x-vercel-ip-city` edge headers via `/api/geo`, so it's absent in local dev.
 
 ### Production Build
 

@@ -1,6 +1,7 @@
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import Footer from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
+import VisitorFacepile from "@/components/layout/visitor-facepile";
 import { PaletteProvider } from "@/components/theme/palette-provider";
 import PaletteSidebar from "@/components/theme/palette-sidebar";
 import SiteCommandPalette from "@/components/layout/command-palette";
@@ -188,6 +189,7 @@ export default function RootLayout({
               <Footer />
             </div>
             <Navbar />
+            <VisitorFacepile />
             <PaletteSidebar />
             <KeyboardShortcuts />
             <SiteCommandPalette />
