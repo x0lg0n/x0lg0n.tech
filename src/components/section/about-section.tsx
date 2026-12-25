@@ -1,8 +1,8 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
+import { ABOUT_INTRO, HIGHLIGHTS, type Highlight } from "@/data/about";
 import { DATA } from "@/data/resume";
 import { ArrowUpRightIcon, FileText, Mail } from "lucide-react";
 import Link from "next/link";
-import Markdown from "react-markdown";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -29,6 +29,59 @@ const LINKS: AboutLink[] = [
   },
 ];
 
+/** Splits `**bold**` runs out of a highlight string. */
+function renderText(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-bold text-foreground">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
+function Bullet({ item }: { item: Highlight }) {
+  const marker = (
+    <span
+      aria-hidden
+      className="mt-[9px] size-2 shrink-0 rounded-full bg-foreground"
+    />
+  );
+
+  if (item.href) {
+    return (
+      <li className="flex items-start gap-3">
+        {marker}
+        <a
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group text-base font-medium leading-relaxed text-foreground underline decoration-dotted decoration-foreground/30 underline-offset-4 transition-colors hover:text-link hover:decoration-link"
+        >
+          {renderText(item.text)}
+          <span
+            aria-hidden
+            className="ml-0.5 inline-block text-sm opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
+          >
+            ↗
+          </span>
+        </a>
+      </li>
+    );
+  }
+
+  return (
+    <li className="flex items-start gap-3">
+      {marker}
+      <span className="text-base font-medium leading-relaxed text-foreground">
+        {renderText(item.text)}
+      </span>
+    </li>
+  );
+}
+
 export default function AboutSection() {
   return (
     <section id="about" className="space-y-5">
@@ -37,12 +90,22 @@ export default function AboutSection() {
           Hey! I&apos;m <span className="text-link">{DATA.name}</span>
         </h2>
       </BlurFade>
+
       <BlurFade delay={BLUR_FADE_DELAY * 4}>
-        <div className="prose max-w-prose font-sans text-lg leading-relaxed text-muted-foreground dark:prose-invert">
-          <Markdown>{DATA.summary}</Markdown>
-        </div>
+        <p className="max-w-prose text-lg leading-relaxed text-muted-foreground">
+          {ABOUT_INTRO}
+        </p>
       </BlurFade>
+
       <BlurFade delay={BLUR_FADE_DELAY * 5}>
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
+          {HIGHLIGHTS.map((item) => (
+            <Bullet key={item.text} item={item} />
+          ))}
+        </ul>
+      </BlurFade>
+
+      <BlurFade delay={BLUR_FADE_DELAY * 6}>
         <div className="relative overflow-hidden rounded-xl border border-border">
           {/*
             Hairline column separators drawn as full-height strips, so the

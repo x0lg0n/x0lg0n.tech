@@ -1,14 +1,18 @@
 /**
- * Bullet-point highlights shown between the hero and About sections.
+ * Content for the About section: the short intro paragraph followed by
+ * the bullet-point highlights (styled after matthewtrent.me's list).
  *
- * Plain strings; `**text**` renders bold, `href` turns the whole bullet
- * into a link (with the ↗ affordance). Keep these short — the layout is
- * a two-column bullet grid, so one or two lines each reads best.
+ * Highlights are plain strings; `**text**` renders bold, `href` turns
+ * the whole bullet into a link (with the ↗ affordance). Keep them to
+ * one or two lines each — the layout is a two-column bullet grid.
  */
 export interface Highlight {
   text: string;
   href?: string;
 }
+
+export const ABOUT_INTRO =
+  "A backend engineer who likes the hard parts — APIs, databases, real-time and distributed systems, zero-knowledge apps, blockchains — and ships everything in public. Still shipping, still obsessed.";
 
 export const HIGHLIGHTS: Highlight[] = [
   {
