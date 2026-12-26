@@ -1,14 +1,14 @@
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { SectionHeader } from "@/components/ui/section-header";
+import { Flag } from "@/components/ui/flag";
 import { DATA, type Education } from "@/data/resume";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
 
-/** Country code for the ticket's top line, derived from the location.
- *  Rendered as a small chip rather than a flag emoji — Windows has no
- *  flag font, so 🇮🇳 would fall back to a bare "IN" there anyway. */
+/** ISO country code for the ticket's flag, derived from the location.
+ *  Drawn as inline SVG — Windows renders flag emoji as letter pairs. */
 function countryFor(location?: string): string | null {
   if (!location) return null;
   if (location.includes("India")) return "IN";
@@ -38,10 +38,10 @@ function barcodeBars(seed: string): number[] {
 
 /**
  * One education entry as a boarding-pass style ticket: header block
- * (school + country chip, degree, period/location), a dashed perforation with
- * punched side notches, then the stub — branch as the headline, subject
- * tags as bullets, and a decorative barcode pinned to the bottom.
- * Hovering lifts the card above its dimmed siblings.
+ * (school + flag, degree, period/location), a dashed perforation with
+ * punched side notches, then the stub — branch as a bold red headline,
+ * subject tags as black-dot bullets, and a decorative barcode pinned
+ * bottom-left. Hovering lifts the card above its dimmed siblings.
  */
 function EducationTicket({ entry, delay }: { entry: Education; delay: number }) {
   const country = countryFor(entry.location);
@@ -53,7 +53,7 @@ function EducationTicket({ entry, delay }: { entry: Education; delay: number }) 
         href={entry.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group/card relative flex h-full flex-col rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] hover:border-link/60 hover:shadow-xl group-hover/edu:opacity-70 hover:opacity-100!"
+        className="group/card relative flex h-full flex-col rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] hover:border-destructive/60 hover:shadow-xl group-hover/edu:opacity-70 hover:opacity-100!"
       >
         {/* Header: school + flag, degree, period · location */}
         <div className="relative flex flex-col gap-1 p-5 pb-4">
@@ -61,16 +61,9 @@ function EducationTicket({ entry, delay }: { entry: Education; delay: number }) 
             aria-hidden
             className="absolute right-4 top-4 size-4 text-muted-foreground opacity-0 transition-opacity group-hover/card:opacity-100"
           />
-          <div className="flex flex-wrap items-center gap-x-1.5 pr-6 font-semibold leading-snug">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-6 font-semibold leading-snug">
             <span>{entry.school}</span>
-            {country ? (
-              <span
-                aria-hidden
-                className="rounded border border-border bg-muted px-1 py-px text-[10px] font-medium tracking-wide text-muted-foreground"
-              >
-                {country}
-              </span>
-            ) : null}
+            {country ? <Flag code={country} /> : null}
           </div>
           <div className="text-sm text-muted-foreground">{entry.degree}</div>
           <div className="text-xs tabular-nums text-muted-foreground">
@@ -86,9 +79,9 @@ function EducationTicket({ entry, delay }: { entry: Education; delay: number }) 
           <span className="absolute -right-2.5 -top-2.5 size-5 rounded-full bg-background" />
         </div>
 
-        {/* Stub: branch headline, tag bullets, barcode */}
+        {/* Stub: red headline, tag bullets, barcode bottom-left */}
         <div className="flex flex-1 flex-col gap-3 px-5 pb-5 pt-4">
-          <div className="text-sm font-semibold text-link">
+          <div className="text-sm font-bold text-destructive">
             {entry.branch ?? entry.location ?? entry.degree}
           </div>
           {entry.tags && entry.tags.length > 0 ? (
@@ -107,7 +100,10 @@ function EducationTicket({ entry, delay }: { entry: Education; delay: number }) 
               ))}
             </ul>
           ) : null}
-          <div aria-hidden className="mt-auto flex h-5 items-end gap-px pt-4">
+          <div
+            aria-hidden
+            className="mt-auto flex h-5 w-full max-w-[62%] items-end gap-px pt-4"
+          >
             {bars.map((width, i) => (
               <span
                 key={i}
