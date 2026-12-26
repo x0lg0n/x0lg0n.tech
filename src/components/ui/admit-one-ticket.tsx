@@ -1844,6 +1844,7 @@ interface TicketLayout {
   nameTracking: number;
   footerTop: number;
   footerSize: number;
+  footerLead: number;
   footerTracking: number;
   stubSize: number;
   stubTracking: number;
@@ -1899,14 +1900,17 @@ const TICKET_LAYOUT: TicketLayout = {
   nameTracking: -0.01,
   footerTop: 348 / REF,
   footerSize: 19.72 / REF,
+  footerLead: 28 / REF,
   footerTracking: 0.016,
   stubSize: 67.61 / REF,
   stubTracking: 0,
-  stubOpacity: 0.88,
+  stubOpacity: 0.92,
   watermarkSize: 144 / REF,
   watermarkOpacity: 0.6,
   watermarkColor: "#ffdcbe",
-  inkColor: "#5a3520",
+  // Near-black print: #5a3520 only reached 3.4:1 on the orange stock,
+  // under the WCAG AA floor for the 10px label and footer lines.
+  inkColor: "#2f1608",
 };
 const TICKET_TEXTURE: TicketTexture = {
   engine: "generative",
@@ -1964,14 +1968,73 @@ function ticketClipPath(
   ].join(" ");
 }
 
-/** Average advance width (em) of an uppercase glyph, and of a space. */
-const EM_PER_CHAR = 0.68;
-const EM_PER_SPACE = 0.3;
+/**
+ * Approximate advance width (em) of a glyph in the ticket's uppercase
+ * grotesque. Calibrated against the rendered footer line so the wrap
+ * estimates below agree with what the browser actually lays out.
+ */
+const CHAR_EM: Record<string, number> = {
+  " ": 0.3,
+  "!": 0.3,
+  "'": 0.25,
+  ",": 0.3,
+  "-": 0.4,
+  ".": 0.3,
+  "/": 0.4,
+  ":": 0.3,
+  ";": 0.3,
+  "&": 0.7,
+  "·": 0.35,
+  "–": 0.6,
+  "—": 1,
+  D: 0.7,
+  E: 0.6,
+  F: 0.58,
+  G: 0.72,
+  I: 0.3,
+  J: 0.45,
+  L: 0.55,
+  M: 0.86,
+  O: 0.72,
+  P: 0.62,
+  Q: 0.72,
+  S: 0.6,
+  T: 0.6,
+  W: 0.9,
+};
+const DIGIT_EM = 0.58;
+const DEFAULT_CHAR_EM = 0.66;
+
+function charEm(ch: string): number {
+  if (ch >= "0" && ch <= "9") return DIGIT_EM;
+  const exact = CHAR_EM[ch];
+  if (exact !== undefined) return exact;
+  const upper = ch.toUpperCase();
+  if (upper !== ch) return CHAR_EM[upper] ?? DEFAULT_CHAR_EM;
+  return DEFAULT_CHAR_EM;
+}
 
 function lineWidthEm(line: string, tracking: number): number {
   let em = 0;
-  for (const ch of line) em += ch === " " ? EM_PER_SPACE : EM_PER_CHAR;
+  for (const ch of line) em += charEm(ch);
   return em + tracking * line.length;
+}
+
+/** Smallest size the label and footer lines are allowed to shrink to. */
+const MIN_PRINT_PX = 9.5;
+/** Fudge factor so a borderline wrap estimate errs toward fewer lines. */
+const WRAP_SAFETY = 1.05;
+
+/** Estimated number of wrapped lines for `text` in a `box`-wide column. */
+function estimateLines(
+  text: string,
+  fontSize: number,
+  box: number,
+  tracking: number,
+): number {
+  if (box <= 0 || fontSize <= 0) return 1;
+  const needed = lineWidthEm(text, tracking) * fontSize * WRAP_SAFETY;
+  return Math.max(1, Math.ceil(needed / box));
 }
 
 /** All ways to cut `words` into `k` non-empty consecutive groups. */
@@ -2106,6 +2169,8 @@ interface TicketCardProps {
   name: string;
   presenter: string;
   event: string;
+  /** Shorter stand-in for `event` used when the full text will not fit. */
+  eventShort?: string;
   venue: string;
   dates: string;
   stubText: string;
@@ -2122,6 +2187,7 @@ function TicketCard({
   name,
   presenter,
   event,
+  eventShort,
   venue,
   dates,
   stubText,
@@ -2135,12 +2201,54 @@ function TicketCard({
 }: TicketCardProps) {
   const height = width / geometry.aspect;
   const perfX = geometry.perforation * width;
+  const pad = layout.padding * width;
   const reduced = usePrefersReducedMotion();
   const drift = useDrift(texture.engine === "image" ? (texture.speed ?? 0) : 0);
+
+  // The label and footer are the ticket's small print: at the width of the
+  // site's prose column the proportional 19.72px would land near 7px, so
+  // both are floored and the line height is scaled with them.
+  const labelFont = Math.max(MIN_PRINT_PX, layout.labelSize * width);
+  const labelLead = labelFont * (layout.labelLead / layout.labelSize);
+  const labelBox = perfX - pad * 2;
+  const labelRoom =
+    (layout.nameTop - layout.labelTop) * width - 0.012 * width;
+  const maxLabelLines = Math.max(2, Math.floor(labelRoom / labelLead));
+  const presenterLines = estimateLines(
+    presenter,
+    labelFont,
+    labelBox,
+    layout.labelTracking,
+  );
+  const labelEvent = (() => {
+    const full = event;
+    const short =
+      eventShort && eventShort !== event ? eventShort : "";
+    const linesFor = (text: string) =>
+      estimateLines(text, labelFont, labelBox, layout.labelTracking);
+    if (presenterLines + linesFor(full) <= maxLabelLines) return full;
+    if (short && presenterLines + linesFor(short) <= maxLabelLines) {
+      return short;
+    }
+    return full;
+  })();
+
+  const footerFont = Math.max(MIN_PRINT_PX, layout.footerSize * width);
+  const footerLead = footerFont * (layout.footerLead / layout.footerSize);
+  const footerBox = perfX - pad;
+  const city = venue.split(",")[0]?.trim() ?? "";
+  const compactDates = dates.replace(/\s*[—–]\s*/g, "—");
+  const fullFooter = city ? `${venue} · ${dates}` : dates;
+  const shortFooter = city ? `${city} · ${compactDates}` : compactDates;
+  const linesForFooter = (text: string) =>
+    estimateLines(text, footerFont, footerBox, layout.footerTracking);
+  const footerText =
+    linesForFooter(fullFooter) <= 1 ? fullFooter : shortFooter;
+
   const { lines, scale } = fitName(name, {
-    availableWidth: perfX - layout.padding * width - 0.03 * width,
+    availableWidth: perfX - pad - 0.02 * width,
     availableHeight:
-      (layout.footerTop - layout.nameTop) * width - 0.03 * width,
+      (layout.footerTop - layout.nameTop) * width - 0.02 * width,
     fontSize: layout.nameSize * width,
     lineHeight: layout.nameLead * width,
     tracking: layout.nameTracking,
@@ -2237,19 +2345,20 @@ function TicketCard({
         style={{ color: layout.inkColor }}
       >
         <div
-          className="absolute whitespace-pre-wrap uppercase"
+          className="absolute overflow-hidden whitespace-pre-wrap uppercase"
           style={{
-            left: layout.padding * width,
+            left: pad,
             top: layout.labelTop * width,
-            width: perfX - layout.padding * width * 2,
-            fontSize: layout.labelSize * width,
-            lineHeight: `${layout.labelLead * width}px`,
+            width: labelBox,
+            maxHeight: labelRoom,
+            fontSize: labelFont,
+            lineHeight: `${labelLead}px`,
             letterSpacing: `${layout.labelTracking}em`,
           }}
         >
           {presenter}
           {"\n"}
-          {event}
+          {labelEvent}
         </div>
         <div
           className="absolute font-medium"
@@ -2266,15 +2375,17 @@ function TicketCard({
           ))}
         </div>
         <div
-          className="absolute whitespace-nowrap uppercase"
+          className="absolute overflow-hidden whitespace-nowrap uppercase"
           style={{
-            left: layout.padding * width,
+            left: pad,
             top: layout.footerTop * width,
-            fontSize: layout.footerSize * width,
+            width: footerBox,
+            fontSize: footerFont,
+            lineHeight: `${footerLead}px`,
             letterSpacing: `${layout.footerTracking}em`,
           }}
         >
-          {venue} {" · "} {dates}
+          {footerText}
         </div>
         <div
           className="absolute grid place-items-center font-medium whitespace-nowrap uppercase"

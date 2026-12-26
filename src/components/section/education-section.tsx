@@ -10,16 +10,12 @@ import { DATA, type Education } from "@/data/resume";
 const BLUR_FADE_DELAY = 0.04;
 
 /** Fraction of each ticket tucked under its neighbour (desktop fan). */
-const OVERLAP_RATIO = 0.22;
+const OVERLAP_RATIO = 0.3;
 /** Vertical overlap between stacked tickets on small screens (px). */
 const STACK_OVERLAP_PX = 16;
 /** Widest a single ticket may grow, and the small-screen cap. */
 const MAX_TICKET_WIDTH = 520;
 const MOBILE_MAX_TICKET_WIDTH = 460;
-/** Side clearance for the fan, which breaks out of the prose column. */
-const FAN_GUTTER = 64;
-/** Cap on the fan's own width so ultrawide screens do not stretch it. */
-const MAX_FAN_WIDTH = 1180;
 /** Breakpoint matching Tailwind's `sm:` (stacked below it). */
 const STACKED_QUERY = "(max-width: 639px)";
 
@@ -56,6 +52,10 @@ function EducationTicket({
           name={entry.school}
           presenter={entry.degree}
           event={entry.branch ?? entry.location ?? entry.degree}
+          // The full branch ("Artificial Intelligence and Machine Learning")
+          // does not fit the label on narrow tickets; the ticket swaps to
+          // this shorter form when it has to wrap past the name block.
+          eventShort={entry.tags?.[0] ?? entry.branch ?? ""}
           venue={entry.location ?? ""}
           dates={`${entry.start} — ${entry.end}`}
           stubText="Student"
@@ -73,32 +73,23 @@ export default function EducationSection() {
   // the effect upgrades to the fanned row once measured.
   const [stacked, setStacked] = useState(true);
   const [ticketWidth, setTicketWidth] = useState(340);
-  // 0 until measured; the fan then breaks out of the narrow prose column
-  // so the tickets keep their proportions instead of shrinking to ~240px.
-  const [fanWidth, setFanWidth] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
     const el = rowRef.current;
     if (!el) return;
     const compute = () => {
-      const docWidth = document.documentElement.clientWidth;
       const available = el.clientWidth;
-      if (docWidth <= 0 || available <= 0) return;
+      if (available <= 0) return;
       const isStacked = window.matchMedia(STACKED_QUERY).matches;
-      if (isStacked) {
-        // Stacked rows already fill the prose column — no breakout.
-        setStacked(true);
-        setFanWidth(0);
-        setTicketWidth(Math.min(available, MOBILE_MAX_TICKET_WIDTH));
-      } else {
-        const width = Math.min(docWidth - FAN_GUTTER, MAX_FAN_WIDTH);
-        setStacked(false);
-        setFanWidth(width);
-        setTicketWidth(
-          Math.min(width / (3 - 2 * OVERLAP_RATIO), MAX_TICKET_WIDTH),
-        );
-      }
+      setStacked(isStacked);
+      // The row stays inside the prose column, so the fan is exactly as
+      // wide as every other section on the page.
+      setTicketWidth(
+        isStacked
+          ? Math.min(available, MOBILE_MAX_TICKET_WIDTH)
+          : Math.min(available / (3 - 2 * OVERLAP_RATIO), MAX_TICKET_WIDTH),
+      );
     };
     compute();
     const observer = new ResizeObserver(compute);
@@ -130,16 +121,6 @@ export default function EducationSection() {
             stacked
               ? "flex flex-col items-center"
               : "flex flex-row items-center justify-center"
-          }
-          style={
-            fanWidth > 0
-              ? {
-                  width: fanWidth,
-                  position: "relative",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                }
-              : undefined
           }
         >
           {entries.map((entry, index) => (
