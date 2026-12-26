@@ -24,6 +24,8 @@ He goes by the handle x0lg0n on GitHub, X, and DEV. His recent work covers the S
 - [Open source](https://x0lg0n.tech/open-source): organizations, repositories, pull requests, and issues.
 - [Gallery](https://x0lg0n.tech/gallery): photography.
 - [Sponsor](https://x0lg0n.tech/sponsor): support the site.
+- [Changelog](https://x0lg0n.tech/changelog): what changed on the site, newest first.
+- [Privacy policy](https://x0lg0n.tech/privacy): what the site collects (anonymous analytics, ephemeral visitor presence) and what it never does.
 
 ## Contact
 

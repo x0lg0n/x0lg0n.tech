@@ -24,6 +24,12 @@ export const NAV_LINKS: NavLink[] = [
 ];
 
 /** Footer variant: everything except "Home", which is redundant at the bottom of the page. */
-export const FOOTER_LINKS: NavLink[] = NAV_LINKS.filter(
-  (link) => link.href !== "/",
-);
+const FOOTER_ONLY: NavLink[] = [
+  { label: "Changelog", href: "/changelog" },
+  { label: "Privacy", href: "/privacy" },
+];
+
+export const FOOTER_LINKS: NavLink[] = [
+  ...NAV_LINKS.filter((link) => link.href !== "/"),
+  ...FOOTER_ONLY,
+];

@@ -4,9 +4,11 @@ import {
   FileText,
   GitBranch,
   Heart,
+  History,
   Images,
   Layers,
   PenLine,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -44,6 +46,8 @@ const SITE_ICONS: Record<string, LucideIcon> = {
   Resume: FileText,
   Gallery: Images,
   Sponsor: Heart,
+  Changelog: History,
+  Privacy: ShieldCheck,
 };
 
 /**
