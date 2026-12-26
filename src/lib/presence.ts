@@ -7,6 +7,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
  * state (device, coarse location, current page) on a public channel and
  * receives everyone else's state back. No cookies, no PII, no database
  * reads — presence lives entirely in Realtime's in-memory fan-out.
+ * Crawlers can't run this client code, so src/proxy.ts detects bot user
+ * agents server-side and publishes BotSight entries to the same channel
+ * (see src/lib/bot-presence.ts).
  *
  * Requires NEXT_PUBLIC_SUPABASE_URL + a key (NEXT_PUBLIC_SUPABASE_ANON_KEY
  * or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY — Supabase's dashboard now
@@ -29,6 +32,30 @@ export interface VisitorState {
   referrer: string | null;
   /** Epoch ms of the last heartbeat. */
   activeAt: number;
+}
+
+/**
+ * A crawler sighting reported server-side (proxy.ts detects bot user
+ * agents and publishes them to the same presence channel). Keyed by
+ * display name so repeat crawls refresh a single face.
+ */
+export interface BotSight {
+  /** Display name, e.g. "Google" or "ChatGPT". */
+  name: string;
+  /** Domain used for the favicon avatar; null → monogram fallback. */
+  domain: string | null;
+  /** Path the crawler last fetched. */
+  page: string;
+  /** ISO country from the Vercel edge, if available. */
+  country: string | null;
+  /** Epoch ms of the last sighting. */
+  activeAt: number;
+}
+
+/** Presence payload published by the server's bot-tracking connection. */
+export interface ServerPresence {
+  kind: "server";
+  bots: Record<string, BotSight>;
 }
 
 let client: SupabaseClient | null | undefined;

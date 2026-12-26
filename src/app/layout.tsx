@@ -125,6 +125,8 @@ export default function RootLayout({
       <head>
         {/* Identity link (rel=me) to the portfolios.here directory entry. */}
         <link rel="me" href="https://portfolios.here/siddhartha-kunwar" />
+        {/* The facepile's avatars (DiceBear portraits). */}
+        <link rel="preconnect" href="https://api.dicebear.com" />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var ts=["light","dark","latte","frappe","macchiato","mocha"];var p=localStorage.getItem("palette");if(ts.indexOf(p)===-1)p=null;if(!p)p=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.classList.add(p);if(p!=="light"&&p!=="latte")d.classList.add("dark");var a=localStorage.getItem("accent");if(a)d.style.setProperty("--link",a);}catch(e){}`,
