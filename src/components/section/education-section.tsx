@@ -1,124 +1,118 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { SectionHeader } from "@/components/ui/section-header";
-import { Flag } from "@/components/ui/flag";
+import { AdmitOneTicket } from "@/components/ui/admit-one-ticket";
 import { DATA, type Education } from "@/data/resume";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
 
-/** ISO country code for the ticket's flag, derived from the location.
- *  Drawn as inline SVG — Windows renders flag emoji as letter pairs. */
-function countryFor(location?: string): string | null {
-  if (!location) return null;
-  if (location.includes("India")) return "IN";
-  return null;
-}
+/** Fraction of each ticket tucked under its neighbour (desktop fan). */
+const OVERLAP_RATIO = 0.22;
+/** Vertical overlap between stacked tickets on small screens (px). */
+const STACK_OVERLAP_PX = 16;
+/** Widest a single ticket may grow, and the small-screen cap. */
+const MAX_TICKET_WIDTH = 520;
+const MOBILE_MAX_TICKET_WIDTH = 460;
+/** Side clearance for the fan, which breaks out of the prose column. */
+const FAN_GUTTER = 64;
+/** Cap on the fan's own width so ultrawide screens do not stretch it. */
+const MAX_FAN_WIDTH = 1180;
+/** Breakpoint matching Tailwind's `sm:` (stacked below it). */
+const STACKED_QUERY = "(max-width: 639px)";
 
 /**
- * Deterministic decorative barcode (FNV-1a seed → xorshift stream) so
- * every school gets its own stable pattern. Purely a visual flourish —
- * not real data.
+ * One education entry as an admit-one ticket: dithered orange stock,
+ * a perforation stub with a vertical watermark, and pointer tilt.
+ * The ticket itself renders from src/components/ui/admit-one-ticket.
  */
-function barcodeBars(seed: string): number[] {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i++) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  const bars: number[] = [];
-  for (let i = 0; i < 46; i++) {
-    h ^= h << 13;
-    h ^= h >>> 17;
-    h ^= h << 5;
-    bars.push(1 + (Math.abs(h) % 3));
-  }
-  return bars;
-}
-
-/**
- * One education entry as a boarding-pass style ticket: header block
- * (school + flag, degree, period/location), a dashed perforation with
- * punched side notches, then the stub — branch as a bold red headline,
- * subject tags as black-dot bullets, and a decorative barcode pinned
- * bottom-left. Hovering lifts the card above its dimmed siblings.
- */
-function EducationTicket({ entry, delay }: { entry: Education; delay: number }) {
-  const country = countryFor(entry.location);
-  const bars = barcodeBars(`${entry.school}${entry.degree}`);
-  const period = `${entry.start} — ${entry.end}`;
+function EducationTicket({
+  entry,
+  delay,
+  width,
+  onHover,
+}: {
+  entry: Education;
+  delay: number;
+  width: number;
+  onHover: (hovered: boolean) => void;
+}) {
   return (
-    <BlurFade delay={delay} className="h-full">
+    <BlurFade delay={delay}>
       <Link
         href={entry.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group/card relative flex h-full flex-col rounded-2xl border border-border bg-card transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1 hover:scale-[1.03] hover:border-destructive/60 hover:shadow-xl group-hover/edu:opacity-70 hover:opacity-100!"
+        aria-label={`${entry.school} — ${entry.degree}`}
+        onFocus={() => onHover(true)}
+        onBlur={() => onHover(false)}
+        onPointerEnter={() => onHover(true)}
+        onPointerLeave={() => onHover(false)}
+        className="block outline-none drop-shadow-[0_10px_22px_rgba(0,0,0,0.18)] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:drop-shadow-[0_22px_38px_rgba(0,0,0,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-link"
       >
-        {/* Header: school + flag, degree, period · location */}
-        <div className="relative flex flex-col gap-1 p-5 pb-4">
-          <ArrowUpRight
-            aria-hidden
-            className="absolute right-4 top-4 size-4 text-muted-foreground opacity-0 transition-opacity group-hover/card:opacity-100"
-          />
-          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 pr-6 font-semibold leading-snug">
-            <span>{entry.school}</span>
-            {country ? <Flag code={country} /> : null}
-          </div>
-          <div className="text-sm text-muted-foreground">{entry.degree}</div>
-          <div className="text-xs tabular-nums text-muted-foreground">
-            {period}
-            {entry.location ? ` · ${entry.location}` : null}
-          </div>
-        </div>
-
-        {/* Perforation: dashed line with punched notches over both edges */}
-        <div className="relative" aria-hidden>
-          <div className="border-t border-dashed border-border" />
-          <span className="absolute -left-2.5 -top-2.5 size-5 rounded-full bg-background" />
-          <span className="absolute -right-2.5 -top-2.5 size-5 rounded-full bg-background" />
-        </div>
-
-        {/* Stub: red headline, tag bullets, barcode bottom-left */}
-        <div className="flex flex-1 flex-col gap-3 px-5 pb-5 pt-4">
-          <div className="text-sm font-bold text-destructive">
-            {entry.branch ?? entry.location ?? entry.degree}
-          </div>
-          {entry.tags && entry.tags.length > 0 ? (
-            <ul className="flex flex-col gap-1.5">
-              {entry.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="flex items-start gap-2 text-sm text-muted-foreground"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-1.5 size-1.5 shrink-0 rounded-full bg-foreground"
-                  />
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <div
-            aria-hidden
-            className="mt-auto flex h-5 w-full max-w-[62%] items-end gap-px pt-4"
-          >
-            {bars.map((width, i) => (
-              <span
-                key={i}
-                style={{ width: `${width}px` }}
-                className={i % 2 === 0 ? "h-full bg-foreground/75" : "h-full"}
-              />
-            ))}
-          </div>
-        </div>
+        <AdmitOneTicket
+          name={entry.school}
+          presenter={entry.degree}
+          event={entry.branch ?? entry.location ?? entry.degree}
+          venue={entry.location ?? ""}
+          dates={`${entry.start} — ${entry.end}`}
+          stubText="Student"
+          watermark={entry.end}
+          width={width}
+        />
       </Link>
     </BlurFade>
   );
 }
 
 export default function EducationSection() {
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  // Mobile-first defaults so the SSR render never overflows narrow screens;
+  // the effect upgrades to the fanned row once measured.
+  const [stacked, setStacked] = useState(true);
+  const [ticketWidth, setTicketWidth] = useState(340);
+  // 0 until measured; the fan then breaks out of the narrow prose column
+  // so the tickets keep their proportions instead of shrinking to ~240px.
+  const [fanWidth, setFanWidth] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const compute = () => {
+      const docWidth = document.documentElement.clientWidth;
+      const available = el.clientWidth;
+      if (docWidth <= 0 || available <= 0) return;
+      const isStacked = window.matchMedia(STACKED_QUERY).matches;
+      if (isStacked) {
+        // Stacked rows already fill the prose column — no breakout.
+        setStacked(true);
+        setFanWidth(0);
+        setTicketWidth(Math.min(available, MOBILE_MAX_TICKET_WIDTH));
+      } else {
+        const width = Math.min(docWidth - FAN_GUTTER, MAX_FAN_WIDTH);
+        setStacked(false);
+        setFanWidth(width);
+        setTicketWidth(
+          Math.min(width / (3 - 2 * OVERLAP_RATIO), MAX_TICKET_WIDTH),
+        );
+      }
+    };
+    compute();
+    const observer = new ResizeObserver(compute);
+    observer.observe(el);
+    window.addEventListener("resize", compute);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", compute);
+    };
+  }, []);
+
+  const overlap = ticketWidth * OVERLAP_RATIO;
+  const entries = DATA.education;
+
   return (
     <section id="education">
       <div className="flex min-h-0 flex-col gap-y-6">
@@ -128,14 +122,46 @@ export default function EducationSection() {
           description="Degrees, programs and coursework — the foundations behind what I build."
           delay={BLUR_FADE_DELAY * 8}
         />
-        {/* Boarding-pass tickets: hovering one lifts it and dims the rest. */}
-        <div className="group/edu grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {DATA.education.map((entry, index) => (
-            <EducationTicket
+        {/* Overlapping admit-one tickets: whichever one you point at
+            jumps above the rest of the fan. */}
+        <div
+          ref={rowRef}
+          className={
+            stacked
+              ? "flex flex-col items-center"
+              : "flex flex-row items-center justify-center"
+          }
+          style={
+            fanWidth > 0
+              ? {
+                  width: fanWidth,
+                  position: "relative",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                }
+              : undefined
+          }
+        >
+          {entries.map((entry, index) => (
+            <div
               key={`${entry.school}-${entry.start}`}
-              entry={entry}
-              delay={BLUR_FADE_DELAY * 9 + index * 0.06}
-            />
+              data-ticket-index={index}
+              className="relative shrink-0"
+              style={{
+                zIndex: hovered === index ? 50 : index,
+                marginTop: stacked && index > 0 ? -STACK_OVERLAP_PX : 0,
+                marginLeft: !stacked && index > 0 ? -overlap : 0,
+              }}
+            >
+              <EducationTicket
+                entry={entry}
+                delay={BLUR_FADE_DELAY * 9 + index * 0.06}
+                width={ticketWidth}
+                onHover={(hoveredNow) =>
+                  setHovered(hoveredNow ? index : (current) => (current === index ? null : current))
+                }
+              />
+            </div>
           ))}
         </div>
       </div>
