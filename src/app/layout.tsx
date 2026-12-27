@@ -161,8 +161,8 @@ export default function RootLayout({
               Both anchor to the relative <body>, so they hug the document
               edges regardless of content height. The content wrapper and
               the footer carry their own z-10 so they paint above the lower
-              band; only the footer's crowd strip is transparent, letting
-              the grid show through behind the stickers.
+              band; only the footer's wordmark stage is transparent, letting
+              the grid show through behind the sticker crew.
             */}
             <div className="absolute inset-0 top-0 left-0 right-0 h-45 overflow-hidden z-0">
               <FlickeringGrid

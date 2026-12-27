@@ -1,13 +1,15 @@
 /**
- * The footer crowd: cut-out sticker art standing along the very bottom edge
- * of every page, over the flickering-grid band (adxy.dev-style).
+ * The footer crew: cut-out sticker art living on the giant X0LG0N wordmark
+ * at the very bottom of every page, over the flickering-grid band.
  *
  * `src` points at the trimmed WebP exports in `public/images/stickers/cut/`.
  * The multi-megabyte originals in `public/images/stickers/` are source art
  * and are never shipped — re-run the flood-fill cut pass if the set changes.
  *
- * Index parity drives placement: even indices stand in the back row, odd
- * indices in the larger front row, so every sticker appears exactly once.
+ * Index parity drives placement (see `footer-wordmark.tsx`): odd indices make
+ * up the front crowd standing on the baseline, even 0–10 take the cap line of
+ * each letter, and even 12–18 peek from behind the glyphs — every sticker
+ * appears exactly once.
  */
 export interface Sticker {
   /** Display name; the art itself is decorative (alt=""). */

@@ -15,7 +15,7 @@ import Link from "next/link";
 import { SiSubstack } from "react-icons/si";
 import { HeartCat } from "trazo-stickers";
 
-import FooterCrowd from "@/components/layout/footer-crowd";
+import FooterWordmark from "@/components/layout/footer-wordmark";
 import FooterViews from "@/components/layout/footer-views";
 import NewsletterForm from "@/components/layout/newsletter-form";
 import { FEED_SOURCES } from "@/data/feeds";
@@ -81,9 +81,10 @@ export default function Footer() {
   return (
     <div className="relative z-10">
       {/*
-        The column stays inside the content measure; the crowd below breaks
-        out full-bleed. The inner relative div anchors the webring tab to the
-        footer's own box (padding on the outer wrapper would shift it).
+        The column stays inside the content measure; the wordmark world below
+        (pill + stamped X0LG0N + sticker crew) breaks out full-bleed. The inner
+        relative div anchors the webring tab to the footer's own box (padding
+        on the outer wrapper would shift it).
       */}
       <div className="mx-auto max-w-2xl px-6">
         <div className="relative mt-12">
@@ -271,8 +272,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Full-bleed crowd + status chip, on the flickering-grid band. */}
-      <FooterCrowd />
+      {/* Info pill + full-bleed wordmark world, standing on the grid band. */}
+      <FooterWordmark />
     </div>
   );
 }
