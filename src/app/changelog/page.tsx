@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/blog/page-header";
+import ChangelogTimeline from "@/components/changelog/timeline-05";
+import type { Release } from "@/components/changelog/timeline-05";
 import { CHANGELOG } from "@/data/changelog";
 
 export const metadata: Metadata = {
@@ -23,7 +25,18 @@ function formatDate(iso: string): string {
 }
 
 export default function ChangelogPage() {
-  const entries = [...CHANGELOG].sort((a, b) => b.date.localeCompare(a.date));
+  const releases: Release[] = [...CHANGELOG]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((entry) => ({
+      // CalVer badge: `2026-12-26` → `v2026.12.26`.
+      version: `v${entry.date.replace(/-/g, ".")}`,
+      date: formatDate(entry.date),
+      isoDate: entry.date,
+      title: entry.title,
+      summary: entry.summary,
+      blocks: entry.blocks,
+      changes: entry.changes,
+    }));
 
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
@@ -32,33 +45,7 @@ export default function ChangelogPage() {
         title="Changelog"
         description="What changed on this site — redesigns, new sections, and fixes, newest first."
       />
-      <ol className="border-l border-border ml-1.5 pb-20 space-y-10">
-        {entries.map((entry) => (
-          <li
-            key={`${entry.date}-${entry.title}`}
-            className="relative pl-6"
-          >
-            <span
-              aria-hidden
-              className="absolute -left-[29px] top-1.5 size-2 rounded-full bg-link"
-            />
-            <time
-              dateTime={entry.date}
-              className="font-mono text-xs uppercase tracking-widest text-muted-foreground"
-            >
-              {formatDate(entry.date)}
-            </time>
-            <h2 className="font-heading text-xl font-semibold tracking-tight mt-1">
-              {entry.title}
-            </h2>
-            <ul className="mt-3 list-disc pl-5 space-y-2 text-muted-foreground leading-relaxed">
-              {entry.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <ChangelogTimeline releases={releases} />
     </main>
   );
 }
