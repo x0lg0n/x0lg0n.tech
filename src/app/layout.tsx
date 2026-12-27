@@ -159,8 +159,10 @@ export default function RootLayout({
               Dot-grid texture: full strength at the document top and fading
               out downward — mirrored at the very bottom, fading upward.
               Both anchor to the relative <body>, so they hug the document
-              edges regardless of content height. The content wrapper's
-              z-10 keeps the footer opaque above the lower band.
+              edges regardless of content height. The content wrapper and
+              the footer carry their own z-10 so they paint above the lower
+              band; only the footer's crowd strip is transparent, letting
+              the grid show through behind the stickers.
             */}
             <div className="absolute inset-0 top-0 left-0 right-0 h-45 overflow-hidden z-0">
               <FlickeringGrid
@@ -186,10 +188,16 @@ export default function RootLayout({
                 }}
               />
             </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            {/*
+              Page content keeps its own measure; the footer sits outside it
+              so its sticker crowd can run edge to edge (no bottom padding —
+              the crowd stands on the document's bottom edge, over the grid
+              band).
+            */}
+            <div className="relative z-10 max-w-2xl mx-auto pt-12 sm:pt-24 px-6">
               <SmoothScroll>{children}</SmoothScroll>
-              <Footer />
             </div>
+            <Footer />
             <Navbar />
             <VisitorFacepile />
             <PaletteSidebar />
