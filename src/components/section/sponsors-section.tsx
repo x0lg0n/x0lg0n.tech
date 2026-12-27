@@ -136,14 +136,20 @@ function SponsorTile({ sponsor }: { sponsor: Sponsor }) {
       title={sponsor.name}
       detail="Sponsor · Thank you!"
       ariaLabel={`Sponsor: ${sponsor.name}`}
-      className="border border-black/10 bg-card"
+      className={cn(
+        "bg-card",
+        sponsor.logo
+          ? // Full-bleed art: the logo covers the whole tile, like the brand tiles beside it.
+            "overflow-hidden"
+          : "border border-black/10",
+      )}
     >
       {sponsor.logo ? (
         // eslint-disable-next-line @next/next/no-img-element -- local file under public/; sponsor art has no fixed dimensions
         <img
           src={sponsor.logo}
           alt=""
-          className="max-h-[70%] max-w-[70%] object-contain"
+          className="absolute inset-0 size-full object-cover"
           loading="lazy"
         />
       ) : (

@@ -77,11 +77,17 @@ export interface Sponsor {
 }
 
 /**
- * Sponsor logo wall. Empty today — the section renders a "+" placeholder tile
- * (and ghost slots) instead. Once a sponsor pays via Polar/Dodo, add them here
- * (or back-fill from a checkout webhook) and their tile appears automatically.
+ * Sponsor logo wall. Each entry renders as a tile in row one of the
+ * sponsors section (home and /sponsor), ahead of the "+" checkout tile.
+ * `logo` is a path under `public/`; omit it to show the name instead.
  */
-export const SPONSORS: Sponsor[] = [];
+export const SPONSORS: Sponsor[] = [
+  {
+    name: "Oreenza",
+    url: "https://oreenza.com/",
+    logo: "/oreenza.png",
+  },
+];
 
 /**
  * Where the "+" tile sends visitors — the checkout a sponsor pays through
