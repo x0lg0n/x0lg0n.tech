@@ -1,11 +1,10 @@
 /**
  * Single source of truth for the site's primary navigation.
  *
- * Lives in `src/data/` (not inside a component) because it is consumed from
- * both sides of the server boundary: the palette sidebar and command palette
- * are client components, while the footer is server-rendered. Importing it
- * from a `"use client"` module would hand the footer a client reference
- * instead of plain data.
+ * Lives in `src/data/` (not inside a component) because it is consumed by
+ * several client components — the palette sidebar, the command palette and
+ * the footer — while staying a plain data module: importing it never drags a
+ * `"use client"` boundary into server code that also needs these links.
  */
 export interface NavLink {
   label: string;
@@ -23,27 +22,28 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Sponsor", href: "/sponsor" },
 ];
 
-/** Footer variant: everything except "Home", which is redundant at the bottom of the page. */
-const FOOTER_ONLY: NavLink[] = [
-  { label: "Changelog", href: "/changelog" },
-  { label: "Privacy", href: "/privacy" },
-];
-
-export const FOOTER_LINKS: NavLink[] = [
-  ...NAV_LINKS.filter((link) => link.href !== "/"),
-  ...FOOTER_ONLY,
-];
-
 /**
- * The footer's four columns. `Info` carries every site destination (nav plus
- * changelog); `Legal` is the policy documents. Split here so the column order
- * in `footer.tsx` and the links themselves can never drift apart.
+ * The footer's four columns, in the reference's top band: `Info` (the first
+ * site destinations), `More` (the rest plus the changelog), `Legal` (policy
+ * documents) and `Social` (rendered from `DATA.contact.social` in the footer).
+ * Split here so the column order in `footer.tsx` and the links themselves can
+ * never drift apart.
  */
-export const FOOTER_INFO_LINKS: NavLink[] = [
-  ...NAV_LINKS.filter((link) => link.href !== "/"),
+const site = NAV_LINKS.filter((link) => link.href !== "/");
+
+export const FOOTER_INFO_LINKS: NavLink[] = site.slice(0, 4);
+
+export const FOOTER_MORE_LINKS: NavLink[] = [
+  ...site.slice(4),
   { label: "Changelog", href: "/changelog" },
 ];
 
 export const FOOTER_LEGAL_LINKS: NavLink[] = [
   { label: "Privacy", href: "/privacy" },
+];
+
+export const FOOTER_LINKS: NavLink[] = [
+  ...FOOTER_INFO_LINKS,
+  ...FOOTER_MORE_LINKS,
+  ...FOOTER_LEGAL_LINKS,
 ];

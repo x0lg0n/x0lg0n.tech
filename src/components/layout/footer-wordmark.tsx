@@ -2,12 +2,7 @@
 
 import * as React from "react";
 
-import LatestCommit from "@/components/layout/latest-commit";
-import TimeOnSite from "@/components/layout/time-on-site";
-import { DATA } from "@/data/resume";
 import { STICKERS, type Sticker } from "@/data/stickers";
-
-const year = new Date().getFullYear();
 
 /** The stamped word — six glyphs, each its own span so seats can be measured against it. */
 const WORD = "X0LG0N";
@@ -69,7 +64,6 @@ const jitterW = (i: number) =>
 const LETTER_DELAY = (i: number) => 160 + i * 70;
 const CREW_START = 160 + (WORD.length - 1) * 70 + 380;
 const CREW_DELAY = (i: number) => CREW_START + i * 95;
-const PILL_DELAY = 2900;
 
 /**
  * Reserved above the wordmark for the cap-line crew. Mirrors the h2's own
@@ -190,32 +184,19 @@ function crewLayout(p: Placed): CrewPos[] {
   });
 }
 
-/** Drifting sparkles: deterministic position, size, speed and phase. */
-const SPARKS = Array.from({ length: 12 }, (_, k) => {
-  const dur = Math.round(11 + hash(k * 7.1) * 8);
-  return {
-    x: 3 + hash(k * 5.3) * 94,
-    size: Math.round(9 + hash(k * 2.9) * 9),
-    dur,
-    delay: 1500 + k * 70,
-    phase: -hash(k * 9.7) * dur,
-  };
-});
-
 /**
- * The footer world: the info pill (content — unchanged) floating in the
- * reference's tagline slot, then the giant X0LG0N wordmark — hand-lettered
- * with a per-glyph tilt, size and weight jitter plus a dry-ink displacement
- * filter — with the sticker crew living on it: standing on the cap line,
- * peeking from behind the glyphs, or crowding the baseline where a wobbly
- * ground line draws itself under their feet. Over the flickering-grid band,
- * sparkles drifting behind. Scroll it into view and the storyboard plays:
- * letters stamp left to right, the ground line inks itself in, the crew
- * arrives by seat, the pill rises last.
+ * The wordmark world: the giant X0LG0N — hand-lettered with a per-glyph tilt,
+ * size and weight jitter plus a dry-ink displacement filter — with the sticker
+ * crew living on it: standing on the cap line, peeking from behind the
+ * glyphs, or crowding the baseline where a wobbly ground line draws itself
+ * under their feet. Scroll it into view and the storyboard plays: letters
+ * stamp left to right, the ground line inks itself in, the crew arrives by
+ * seat.
  *
  * Positions are measured (each glyph is its own span; seats derive from its
- * rect), so one layout rule reflows from 1440px to 375px. Decorative rows are
- * aria-hidden with alt=""; only the pill is content.
+ * rect), so one layout rule reflows from 1440px to 375px. Everything here is
+ * decorative and aria-hidden with alt=""; the info pill and the doodles live
+ * in `footer.tsx` around it.
  */
 export default function FooterWordmark() {
   const stageRef = React.useRef<HTMLDivElement | null>(null);
@@ -309,7 +290,6 @@ export default function FooterWordmark() {
   const behind = crew.filter((c) => c.seat === "behind");
   const above = crew.filter((c) => c.seat !== "behind");
   const talked = talk >= 0 ? crew[talk] : null;
-  const fall = placed ? round(placed.stageH) + 60 : 600;
 
   const renderCrew = (c: CrewPos) => (
     <div
@@ -379,71 +359,11 @@ export default function FooterWordmark() {
         </defs>
       </svg>
 
-      {/*
-        Info pill — content, unchanged — floating in the reference's tagline
-        slot between the column's open edge and the word. Rises in last with
-        the storyboard; the scripting:none fallback keeps it visible without JS.
-      */}
-      <div
-        className="fw-pill flex justify-center px-4 pt-10 pb-6"
-        style={{ "--d": `${PILL_DELAY}ms` } as React.CSSProperties}
-      >
-        <div className="flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-border bg-background/85 px-4 py-2 font-mono text-[11px] text-muted-foreground shadow-sm backdrop-blur sm:rounded-full">
-          <span>
-            © {year} {DATA.name}
-          </span>
-          <span className="text-border" aria-hidden>
-            ·
-          </span>
-          <span className="flex items-center gap-1.5" title="Service status">
-            <span className="relative flex h-3 w-3">
-              <span className="bg-[var(--link)] absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"></span>
-              <span className="bg-[var(--link)] relative inline-flex h-3 w-3 rounded-full"></span>
-            </span>
-            All Services Nominal
-          </span>
-          <TimeOnSite />
-          <LatestCommit />
-        </div>
-      </div>
-
       <div
         ref={stageRef}
         className="relative isolate overflow-hidden"
         style={{ paddingTop: PAD_TOP, paddingBottom: 6 }}
       >
-        {/* Sparkles drift behind everything. */}
-        {placed &&
-          SPARKS.map((s, k) => (
-            <div
-              key={k}
-              className="fw-spark"
-              style={
-                {
-                  left: `${s.x}%`,
-                  width: s.size,
-                  height: s.size,
-                  "--d": `${s.delay}ms`,
-                } as React.CSSProperties
-              }
-              aria-hidden="true"
-            >
-              <span
-                className="fw-spark-in"
-                style={
-                  {
-                    "--dur": `${s.dur}s`,
-                    "--phase": `${s.phase.toFixed(2)}s`,
-                    "--fall": `${fall}px`,
-                  } as React.CSSProperties
-                }
-              >
-                <svg viewBox="0 0 24 24" width={s.size} height={s.size} fill="currentColor" aria-hidden="true">
-                  <path d="M12 1.5c.9 6.3 3.3 8.7 9.6 9.6-6.3.9-8.7 3.3-9.6 9.6-.9-6.3-3.3-8.7-9.6-9.6 6.3-.9 8.7-3.3 9.6-9.6Z" />
-                </svg>
-              </span>
-            </div>
-          ))}
 
         {/* Hand-drawn ground line the whole scene stands on; inks itself in. */}
         {placed && (
@@ -519,7 +439,7 @@ export default function FooterWordmark() {
 
 const CSS = `
 .fw{position:relative}
-.fw[data-play='0'] .fw-letter,.fw[data-play='0'] .fw-crew,.fw[data-play='0'] .fw-spark,.fw[data-play='0'] .fw-pill,.fw[data-play='0'] .fw-ground{opacity:0}
+.fw[data-play='0'] .fw-letter,.fw[data-play='0'] .fw-crew,.fw[data-play='0'] .fw-ground{opacity:0}
 .fw-letter{display:inline-block;transform-origin:50% 100%;transform:rotate(var(--jr)) translateY(var(--jy)) scale(var(--js));margin-left:var(--jx,0em)}
 .fw[data-play='1'] .fw-letter{animation:fw-stamp .62s cubic-bezier(.2,.8,.25,1.15) var(--d) both}
 .fw-glyph{display:inline-block;transform-origin:50% 100%;filter:url(#fw-ink)}
@@ -535,11 +455,6 @@ const CSS = `
 .fw-hop{display:block;animation:fw-hop .62s cubic-bezier(.3,.7,.4,1)}
 .fw-img{display:block;width:auto;max-width:none;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
 .fw-img:hover{transform:scale(1.06)}
-.fw-spark{position:absolute;top:0;z-index:0;color:var(--link)}
-.fw-spark-in{display:block;opacity:.75;animation:fw-fall var(--dur,14s) linear var(--phase,0s) infinite}
-.fw[data-play='1'] .fw-spark{animation:fw-fade .6s ease-out var(--d) both}
-.fw-pill{position:relative;z-index:30}
-.fw[data-play='1'] .fw-pill{animation:fw-pillrise .7s cubic-bezier(.2,.8,.3,1) var(--d) both}
 .fw-ground{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
 .fw-ground path{fill:none;stroke:var(--link);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
 .fw[data-play='1'] .fw-ground path{animation:fw-draw .9s ease-out 560ms both}
@@ -551,12 +466,9 @@ const CSS = `
 @keyframes fw-peek{0%{opacity:0;transform:translateY(70%)}60%{opacity:1;transform:translateY(-5%)}100%{opacity:1;transform:none}}
 @keyframes fw-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes fw-hop{0%{transform:none}20%{transform:scale(1.12,.82)}50%{transform:translateY(-26%) scale(.95,1.07)}75%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
-@keyframes fw-fall{0%{transform:translateY(-30px) rotate(0)}100%{transform:translateY(var(--fall,600px)) rotate(260deg)}}
-@keyframes fw-fade{from{opacity:0}to{opacity:1}}
-@keyframes fw-pillrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fw-pop{from{opacity:0;transform:translateX(-50%) scale(.6)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 @keyframes fw-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.fw *,.fw *::before,.fw *::after{animation:none!important;transition:none!important}.fw .fw-letter,.fw .fw-crew,.fw .fw-spark,.fw .fw-pill,.fw .fw-ground{opacity:1!important}}
-@media (scripting:none){.fw .fw-letter,.fw .fw-crew,.fw .fw-spark,.fw .fw-pill,.fw .fw-ground{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){.fw *,.fw *::before,.fw *::after{animation:none!important;transition:none!important}.fw .fw-letter,.fw .fw-crew,.fw .fw-ground{opacity:1!important}}
+@media (scripting:none){.fw .fw-letter,.fw .fw-crew,.fw .fw-ground{opacity:1!important}}
 `;
 

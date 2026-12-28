@@ -29,15 +29,15 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-12-27",
     title: "A hand-drawn footer",
     summary:
-      "The footer became four bare columns — Intro, Info, Legal, Social — over one boxed newsletter link, and X0LG0N is now brushed on by hand with the sticker crew living on the letters.",
+      "The footer is rebuilt in the DoodleCrew reference's shape — a brand band with titled link columns, falling doodles over a hand-brushed X0LG0N with the sticker crew living on the letters, a tagline with two pill buttons, and a dashed bottom bar.",
     blocks: [
       {
         type: "list",
         title: "Now you can",
         items: [
-          "Read the footer top to bottom: Intro with About and views, Info and Legal link columns, Social, one boxed newsletter, then the giant wordmark.",
-          "Watch the storyboard play as it scrolls into view — letters stamp in, the ground line inks itself, the crew arrives by seat.",
-          "Click any sticker living on the wordmark to make it hop and say its name.",
+          "Read the footer top to bottom: brand with About and views, Info / More / Legal / Social columns with squiggly hover underlines, then the giant wordmark with doodles drifting over it.",
+          "Watch the storyboard play as it scrolls into view — the band rises, letters stamp in, the ground line inks itself, the crew arrives by seat, then the tagline, buttons and bar land.",
+          "Click any sticker living on the wordmark to make it hop and say its name, or catch a falling doodle to pop it.",
         ],
       },
     ],
@@ -46,10 +46,12 @@ export const CHANGELOG: ChangelogEntry[] = [
         kind: "updates",
         defaultOpen: true,
         items: [
-          "Footer rebuilt as four bare columns — Intro, Info, Legal, Social — with the webring kept as a text line and one boxed newsletter link out to Substack.",
+          "Footer rebuilt in the reference's image: brand mark + blurb + views on the left, four titled link columns with squiggle-in-on-hover underlines on the right.",
+          "Hand-drawn doodles (flames, sandwiches, stars, hearts, bolts, sparkles) fall over the wordmark, scatter from your pointer, and pop when caught.",
+          "Under the wordmark: the closing tagline word by word, an outline “See the projects” button and a solid “Get the newsletter” button out to Substack.",
+          "Dashed bottom bar: the status pill (content unchanged), social links, and a back-to-top button.",
           "X0LG0N hand-lettered: per-glyph tilt, size and weight jitter under a dry-ink displacement filter, over a wobbly ground line the whole crew stands on.",
-          "The status pill sits above the wordmark — content unchanged.",
-          "The Beehiiv email form is gone; the one newsletter is a boxed link out to Substack.",
+          "The Beehiiv email form is gone; the one newsletter is a button out to Substack.",
         ],
         tags: ["footer", "design"],
       },
