@@ -33,3 +33,17 @@ export const FOOTER_LINKS: NavLink[] = [
   ...NAV_LINKS.filter((link) => link.href !== "/"),
   ...FOOTER_ONLY,
 ];
+
+/**
+ * The footer's four columns. `Info` carries every site destination (nav plus
+ * changelog); `Legal` is the policy documents. Split here so the column order
+ * in `footer.tsx` and the links themselves can never drift apart.
+ */
+export const FOOTER_INFO_LINKS: NavLink[] = [
+  ...NAV_LINKS.filter((link) => link.href !== "/"),
+  { label: "Changelog", href: "/changelog" },
+];
+
+export const FOOTER_LEGAL_LINKS: NavLink[] = [
+  { label: "Privacy", href: "/privacy" },
+];
