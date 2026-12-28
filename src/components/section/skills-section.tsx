@@ -35,9 +35,6 @@ export default function SkillsSection() {
   return (
     <section id="skills">
       <div className="flex min-h-0 flex-col gap-y-4">
-        <BlurFade delay={BLUR_FADE_DELAY * 10}>
-          <h2 className="font-heading text-xl font-bold">Skills</h2>
-        </BlurFade>
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
           <div className="relative overflow-hidden rounded-xl border border-border">
             <div className="border-b border-border px-4 py-3 text-center text-sm font-medium text-muted-foreground">
