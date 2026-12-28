@@ -82,16 +82,17 @@ export default function PrivacyPage() {
 
         <h3>Newsletter</h3>
         <p>
-          If you voluntarily submit the email form in the footer, your address
-          goes to Beehiiv, the newsletter provider, under{" "}
+          The footer links out to this site&apos;s Substack publication; the
+          link opens in a new tab and you subscribe on Substack, where
+          handling of your address is governed by{" "}
           <a
-            href="https://www.beehiiv.com/privacy"
+            href="https://substack.com/privacy"
             target="_blank"
             rel="noopener noreferrer"
           >
             their privacy policy
           </a>
-          . Nothing is pre-filled and nothing is collected unless you submit.
+          . Nothing on this site collects or stores an email address.
         </p>
 
         <h3>Server logs</h3>

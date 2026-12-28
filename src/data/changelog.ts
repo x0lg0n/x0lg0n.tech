@@ -26,6 +26,36 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-27",
+    title: "A hand-drawn footer",
+    summary:
+      "The boxed footer column became an open, reference-style layout, and X0LG0N is now brushed on by hand with the sticker crew living on the letters.",
+    blocks: [
+      {
+        type: "list",
+        title: "Now you can",
+        items: [
+          "Read the footer as one open page: About and views, plain link columns, a single newsletter line, then the giant wordmark.",
+          "Watch the storyboard play as it scrolls into view — letters stamp in, the ground line inks itself, the crew arrives by seat.",
+          "Click any sticker living on the wordmark to make it hop and say its name.",
+        ],
+      },
+    ],
+    changes: [
+      {
+        kind: "updates",
+        defaultOpen: true,
+        items: [
+          "Footer rebuilt in the reference's open style: no boxes, borders or cells — About and the views counter on the left, site and social links as plain columns, webring kept as a text line.",
+          "X0LG0N hand-lettered: per-glyph tilt, size and weight jitter under a dry-ink displacement filter, over a wobbly ground line the whole crew stands on.",
+          "The status pill sits above the wordmark — content unchanged.",
+          "The Beehiiv email form is gone; the one newsletter is a plain link out to Substack.",
+        ],
+        tags: ["footer", "design"],
+      },
+    ],
+  },
+  {
     date: "2026-12-26",
     title: "Admit-one tickets, a privacy policy, and this changelog",
     summary:
