@@ -29,15 +29,15 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-12-27",
     title: "A hand-drawn footer",
     summary:
-      "The footer is rebuilt in the DoodleCrew reference's shape — a brand band with titled link columns, falling doodles over a hand-brushed X0LG0N with the sticker crew living on the letters, a tagline with two pill buttons, and a dashed bottom bar.",
+      "The footer is rebuilt in the DoodleCrew reference's shape — a brand band with titled link columns, a hand-brushed X0LG0N stamped letter by letter with a crew of doodle characters living on the letters, your sticker collection lined along the bottom rule, a tagline with two pill buttons, and a dashed bottom bar.",
     blocks: [
       {
         type: "list",
         title: "Now you can",
         items: [
           "Read the footer top to bottom: brand with About and views, Info / More / Legal / Social columns with squiggly hover underlines, then the giant wordmark with doodles drifting over it.",
-          "Watch the storyboard play as it scrolls into view — the band rises, letters stamp in, the ground line inks itself, the crew arrives by seat, then the tagline, buttons and bar land.",
-          "Click any sticker living on the wordmark to make it hop and say its name, or catch a falling doodle to pop it.",
+          "Watch the storyboard play as it scrolls into view — the band rises, the ground line inks itself, letters stamp in one by one with dust puffs, the crew arrives by seat, then the tagline, buttons and bar land.",
+          "Click any doodle crew member living on the wordmark to make it hop and say its line, or catch a falling doodle to pop it.",
         ],
       },
     ],
@@ -50,7 +50,9 @@ export const CHANGELOG: ChangelogEntry[] = [
           "Hand-drawn doodles (flames, sandwiches, stars, hearts, bolts, sparkles) fall over the wordmark, scatter from your pointer, and pop when caught.",
           "Under the wordmark: the closing tagline word by word, an outline “See the projects” button and a solid “Get the newsletter” button out to Substack.",
           "Dashed bottom bar: the status pill (content unchanged), social links, and a back-to-top button.",
-          "X0LG0N hand-lettered: per-glyph tilt, size and weight jitter under a dry-ink displacement filter, over a wobbly ground line the whole crew stands on.",
+          "X0LG0N stamped as one SVG stage: measured per-letter advances under a dry-brush ink filter, over a wobbly ground line with tufts and pebbles.",
+          "Six hand-drawn doodle characters — Bruno the yeti, Pip the bird, Morel the mushroom, Juno, Boo the ghost and Patch the cat — take the letters' seats, track your pointer, blink, and answer a click with a hop and a speech bubble.",
+          "Your 20 manga stickers moved off the letters to a strip standing on the bottom rule, wrapping to two rows on phones.",
           "The Beehiiv email form is gone; the one newsletter is a button out to Substack.",
         ],
         tags: ["footer", "design"],
